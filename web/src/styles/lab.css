@@ -836,3 +836,6 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 .ea-frr circle { fill: var(--pink); stroke: var(--bg); stroke-width: 2; transition: r .2s var(--out); }
 .ea-frr circle.is-hovered { r: 6; stroke: var(--ink); }
 .ea-frr .plot-label text { font-size: 13px; }
+
+.td-findings { margin: 14px 0 18px; padding-left: 18px; max-width: 60ch; color: #cfcdc8; font-size: 16px; line-height: 1.6; }
+.td-findings li { margin-bottom: 6px; }
