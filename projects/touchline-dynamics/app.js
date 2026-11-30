@@ -131,7 +131,7 @@ function pitchView(spatial, side, block) {
   const league = spatial.league_zone_xg_pm;
   const ratio = (z) => (league ? data[z].xg_pm / league[z] : side === "defence" ? b.vulnerability_vs_league[z] : null);
   const root = canvas("pitch", 340, 300), sx = (v) => (v - 60) * 7.5, sy = (v) => 8 + v * 4.2;
-  const colour = side === "attack" ? "29,78,110" : "194,65,12";
+  const colour = side === "attack" ? "216,214,209" : "255,61,154";
   const shade = (r) => (r == null ? css("--card") : `rgba(${colour},${Math.min(0.85, Math.max(0.08, (r - 0.5) * 0.7))})`);
   const rect = (x0, x1, y0, y1, z) => {
     const r = svg("rect", { x: sx(x0), width: sx(x1) - sx(x0), y: sy(y0), height: sy(y1) - sy(y0), fill: shade(ratio(z)), stroke: css("--rule"), tabindex: 0 }, root);
@@ -222,8 +222,7 @@ function pressChart(f, metric) {
   $("press-note").textContent = `${PRESS[metric][0]} (${PRESS[metric][1]}). Amorim to Carrick 2025/26: ${fmt(s.difference)} SD, interval ${s.ci95[0].toFixed(2)} to ${s.ci95[1].toFixed(2)}, permutation p = ${s.p_permutation.toFixed(3)}.`;
 }
 
-function render(d, rerender = false) {
-  if (rerender) { ["decomp", "bench"].forEach((id) => $(id).replaceChildren()); }
+function render(d) {
   verdicts(); phaseChart(d.phases); decompTable(d.validation.decomposition_per_match);
   transitions(d.transitions); systems(d.phases, d.validation.decomposition_per_match, d.spatial);
   toggle("bound-toggle", { "0.1": "±0.1 SD", "0.2": "±0.2 SD (pre-set)", "0.3": "±0.3 SD" }, (k) => forest(d.physical, Number(k)), "0.2");
@@ -235,5 +234,5 @@ function render(d, rerender = false) {
 
 fetch("data/case_study.json")
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then((d) => { render(d); document.addEventListener("themechange", () => render(d, true)); $("status").remove(); document.querySelector("main").setAttribute("aria-busy", "false"); })
+  .then((d) => { render(d); $("status").remove(); document.querySelector("main").setAttribute("aria-busy", "false"); })
   .catch((e) => { $("status").textContent = `Could not load the data (${e.message}). Run the export pipeline first.`; $("status").classList.add("error"); });
