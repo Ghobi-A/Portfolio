@@ -14,6 +14,7 @@ Personal portfolio for an applied data scientist building evaluated machine-lear
 - Privacy–Utility and Fairness Audit
 - Creative Audio Lab (in progress)
 - Semantic Drift — language-transmission research protocol (pre-data)
+- Touchline Dynamics — managerial-change research (results withheld pending data permission)
 
 ## Build and deployment
 
