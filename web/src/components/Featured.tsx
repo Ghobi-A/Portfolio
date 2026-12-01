@@ -95,6 +95,7 @@ const PANELS: Record<Id, ReactNode> = {
       <Kicker>CD—03 / One model, two consumers</Kicker>
       <motion.img src="assets/images/crestbound-battle.webp" alt="" width={1701} height={925} loading="lazy" variants={item} />
       <Pair><span><b>6</b> playable classes</span><span><b>100k</b> simulations per matchup</span></Pair>
+      <Note>Chapter One playable in the browser · about 50 minutes · 500+ regression tests</Note>
     </>
   ),
   ca: (
@@ -104,7 +105,7 @@ const PANELS: Record<Id, ReactNode> = {
       <motion.p className="pv-flow" variants={{ shown: { transition: { staggerChildren: 0.08 } } }}>
         {["Prompt", "Note events", "MIDI stems"].map((step) => <motion.span key={step} variants={pop}>{step}</motion.span>)}
       </motion.p>
-      <Note>n-gram baseline on synthetic bootstrap data · real-corpus evaluation pending</Note>
+      <Note>n-gram and small Transformer baselines · synthetic bootstrap data · real-corpus evaluation pending</Note>
     </>
   ),
 };

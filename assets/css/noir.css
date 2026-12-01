@@ -156,8 +156,13 @@ body.noir-dashboard {
   .case-page table { font-size: 14px; }
   .case-page iframe { aspect-ratio: 3 / 4; }
 }
+/* Reduced motion: the device setting, unless "Motion on" was chosen on the homepage
+   (html[data-motion-full]); "Motion off" there sets html[data-reduced]. */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  html:not([data-motion-full]) { scroll-behavior: auto; }
+  html:not([data-motion-full]) *, html:not([data-motion-full]) *::before, html:not([data-motion-full]) *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  html:not([data-motion-full])::view-transition-old(root), html:not([data-motion-full])::view-transition-new(root) { animation: none; }
 }
+html[data-reduced] { scroll-behavior: auto; }
+html[data-reduced] *, html[data-reduced] *::before, html[data-reduced] *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+html[data-lite] .sub-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10, 10, 11, .97); }

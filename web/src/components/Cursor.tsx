@@ -17,8 +17,13 @@ export default function Cursor() {
 
   useEffect(() => {
     if (!fine || reduced) return;
+    // Position goes straight to motion values (no React render); state changes only
+    // when the element under the pointer changes.
+    let last: EventTarget | null = null;
     const move = (event: PointerEvent) => {
       x.set(event.clientX); y.set(event.clientY); setShown(true);
+      if (event.target === last) return;
+      last = event.target;
       const target = event.target as HTMLElement;
       const hint = target.closest?.<HTMLElement>("[data-cursor]");
       setLabel(hint?.dataset.cursor ?? null);
@@ -31,11 +36,13 @@ export default function Cursor() {
   }, [fine, reduced, x, y]);
 
   if (!fine || reduced) return null;
-  const size = label ? 76 : hover ? 38 : 10;
+  // One 76px circle, scaled: transforms stay on the compositor, where animating
+  // width, height and margins relaid out the page on every frame.
+  const scale = label ? 1 : hover ? 38 / 76 : 10 / 76;
   return (
     <motion.div className={`cursor${label ? " is-label" : ""}${hover ? " is-hover" : ""}`} aria-hidden="true"
       style={{ x: sx, y: sy, opacity: shown ? 1 : 0 }}
-      animate={{ width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2 }}
+      animate={{ scale }}
       transition={{ type: "spring", stiffness: 420, damping: 30 }}>
       <motion.span animate={{ scale: label ? 1 : 0.4, opacity: label ? 1 : 0 }}>{label}</motion.span>
     </motion.div>

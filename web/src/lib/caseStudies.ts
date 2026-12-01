@@ -5,6 +5,7 @@
  * - a "Close case study" button at the end glides back to the summary and closes it,
  *   so nobody has to scroll back up through a long explanation.
  */
+import { isReduced } from "./motion";
 const WORDS_PER_MINUTE = 230;
 
 type LenisLike = { scrollTo: (target: Element, options: { offset?: number; duration?: number; onComplete?: () => void }) => void };
@@ -14,7 +15,7 @@ let started = false;
 export function initCaseStudies(): void {
   if (started || typeof window === "undefined") return;
   started = true;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const reduced = { get matches() { return isReduced(); } };
 
   document.querySelectorAll<HTMLDetailsElement>("details.case-study").forEach((details) => {
     const summary = details.querySelector("summary");

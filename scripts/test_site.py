@@ -256,7 +256,14 @@ class PortfolioTests(unittest.TestCase):
         for text in ('single-runner measurements', 'Implemented / demo-only forecasts', 'synthetic bootstrap', 'not membership-inference'):
             self.assertIn(text, self.text)
         css = self.css
-        self.assertRegex(css, r'prefers-reduced-motion:\s*reduce')
+        # Reduced motion follows the system setting unless the visitor chose otherwise
+        # in the header; the head script applies html[data-reduced] before first paint.
+        head = self.source.split('</head>', 1)[0]
+        self.assertRegex(head, r'prefers-reduced-motion:\s*reduce')
+        self.assertIn("setAttribute('data-reduced'", head)
+        self.assertRegex(css, r'html\[data-reduced\]')
+        motion = (self.web / 'src/lib/motion.ts').read_text(encoding='utf-8')
+        self.assertIn('(prefers-reduced-motion: reduce)', motion)
         # Content remains visible while the optional scripts load or if they fail.
         # Decorative ::before/::after overlays (no content) may also start transparent.
         # (Minified CSS writes pseudo-elements with a single colon: :before / :after.)
@@ -264,7 +271,8 @@ class PortfolioTests(unittest.TestCase):
         self.assertNotRegex(unscoped, r'(?<!-)opacity:\s*0\s*[;}]')
         self.assertNotIn('motion-intro', self.source)
         choreography = (self.web / 'src/components/Choreography.tsx').read_text(encoding='utf-8')
-        self.assertIn('prefers-reduced-motion: no-preference', choreography)
+        self.assertIn('isReduced()', choreography)
+        self.assertIn('revertOnUpdate', choreography)
         self.assertIn('gsap.matchMedia', choreography)
 
     def test_react_app_is_prerendered_and_bundled_locally(self):

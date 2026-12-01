@@ -7,7 +7,21 @@
  * Content is fully visible without this script, and reduced motion skips it. */
 (() => {
   "use strict";
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The homepage's header choice ("Motion on/off") applies here too; else the device setting.
+  const html = document.documentElement;
+  let choice = null;
+  try { choice = localStorage.getItem("portfolio-motion"); } catch (error) { /* storage blocked */ }
+  if (choice === "full") html.setAttribute("data-motion-full", "");
+  const reduced = choice === "reduced" || (choice !== "full" && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (reduced) html.setAttribute("data-reduced", "");
+  // Without a GPU (hardware acceleration off), drop the header's backdrop blur.
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    const info = gl && gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = gl ? String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) : "";
+    if (!gl || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) html.setAttribute("data-lite", "");
+    if (gl) gl.getExtension("WEBGL_lose_context")?.loseContext();
+  } catch (error) { /* WebGL blocked: leave the header as it is */ }
   const desktop = matchMedia("(min-width: 761px)").matches;
 
   // Reading progress.

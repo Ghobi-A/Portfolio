@@ -6,13 +6,14 @@
  * current item, reading progress and the nav's current section.
  * React never re-renders this static content, so direct DOM work is safe here.
  */
+import { isReduced, onMotionChange } from "./motion";
 let started = false;
 export function initEvidence(): () => void {
   if (started || typeof window === "undefined") return () => {};
   started = true;
 
   
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const reduced = { get matches() { return isReduced(); } };
   const nav = document.querySelector("#primary-nav");
   const header = document.querySelector(".header");
   // Navigation is bootstrapped immediately after the header to avoid layout shift.
@@ -256,7 +257,7 @@ export function initEvidence(): () => void {
     );
   };
   window.addEventListener("resize", cancelLayoutAnimations, { passive: true });
-  reduced.addEventListener("change", cancelLayoutAnimations);
+  onMotionChange(cancelLayoutAnimations);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) cancelLayoutAnimations();
   });

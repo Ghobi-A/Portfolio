@@ -3,6 +3,7 @@
 'use client';
 
 import { useEffect, useRef, type HTMLAttributes, type ReactNode } from 'react';
+import { isReduced } from '../lib/motion';
 
 export type MagnetAxis = 'both' | 'x' | 'y';
 
@@ -166,7 +167,7 @@ const Magnet = ({
     const inner = innerRef.current;
     if (!wrapper || !inner) return undefined;
 
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const reduce = isReduced();
     const current: Motion = { x: 0, y: 0, tiltX: 0, tiltY: 0, scale: 1 };
     const velocity: Motion = { x: 0, y: 0, tiltX: 0, tiltY: 0, scale: 0 };
     let active = false;

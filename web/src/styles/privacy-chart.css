@@ -34,4 +34,4 @@
 .privacy-selection p { margin:4px 0; }
 .privacy-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .privacy-controls[hidden], .privacy-scale[hidden] { display:none; }
-@media(prefers-reduced-motion:reduce){.privacy-chart * {scroll-behavior:auto;transition:none!important;}}
+html[data-reduced] .privacy-chart *{scroll-behavior:auto;transition:none!important}

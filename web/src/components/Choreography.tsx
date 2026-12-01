@@ -12,12 +12,21 @@ import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { useReduced } from "../lib/hooks";
+import { isLite, isReduced } from "../lib/motion";
 import { velocity } from "../lib/velocity";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, CustomEase);
 
+let introPlayed = false;
+
 export default function Choreography() {
+  // The visitor's motion choice (header toggle, else the system setting). Changing it
+  // reverts everything below and runs it again.
+  const reducedChoice = useReduced();
   useGSAP(() => {
+    // Read live (the hook reads "not reduced" for one pass during hydration).
+    const reduced = isReduced();
     CustomEase.create("lab-out", "0.23, 1, 0.32, 1");
     CustomEase.create("lab-in-out", "0.77, 0, 0.175, 1");
     CustomEase.create("lab-expo", "0.16, 1, 0.3, 1");
@@ -26,10 +35,28 @@ export default function Choreography() {
 
     const root = document.documentElement;
     const hero = document.querySelector<HTMLElement>("[data-lab]");
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lenisActive = () => !!(window as unknown as { portfolioMotion?: { lenis?: unknown } }).portfolioMotion?.lenis;
-    // Blur is costly to paint: keep it light on desktop and drop it on phones.
-    const blur = (px: number) => (matchMedia("(min-width: 761px)").matches ? `blur(${px}px)` : "blur(0px)");
+    // Blur is costly to paint: light on desktop, none on phones or without a GPU.
+    const soft = !isLite() && matchMedia("(min-width: 761px)").matches;
+    const blur = (px: number) => (soft ? `blur(${px}px)` : "blur(0px)");
+    /* Reveal once on entry. The waiting state (hidden, lowered) is set now, but blur
+       is added only when the reveal starts: elements waiting off screen with a
+       filter each need their own compositing and are re-rasterised as the page
+       scrolls (≈190 of them did, which was the main source of scroll stutter). */
+    const reveal = (targets: Element[] | NodeListOf<Element>, from: gsap.TweenVars, px: number, vars: gsap.TweenVars, trigger: ScrollTrigger.Vars) => {
+      const list = [...targets];
+      if (!list.length) return;
+      gsap.set(list, from);
+      ScrollTrigger.create({
+        ...trigger, once: true,
+        onEnter: () => {
+          const start = px && soft ? { ...from, filter: blur(px) } : from;
+          const end: gsap.TweenVars = { opacity: 1, x: 0, y: 0, xPercent: 0, yPercent: 0, ...(px && soft ? { filter: "blur(0px)" } : {}) };
+          const clear = [vars.clearProps, px && soft ? "filter" : ""].filter(Boolean).join(",");
+          gsap.fromTo(list, start, { ...end, ...vars, ...(clear ? { clearProps: clear } : {}) });
+        },
+      });
+    };
     const splits = new Set<SplitText>();
     const split = (element: Element, type: string, { noMask = false } = {}) => {
       const mask = type.includes("chars") ? "lines" : type.includes("words") ? "words" : "lines";
@@ -47,9 +74,10 @@ export default function Choreography() {
     ScrollTrigger.create({ onUpdate: (self) => { if (lenisActive()) return; velocity.emit(self.getVelocity() / 60); settle.restart(true); } });
 
     // ---- Opening -----------------------------------------------------------
-    const playIntro = hero && !location.hash && scrollY < 100 && !reduced
+    const playIntro = hero && !introPlayed && !location.hash && scrollY < 100 && !reduced
       && (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type !== "back_forward";
     if (playIntro && hero) {
+      introPlayed = true;
       const names = [...hero.querySelectorAll(".name-line")].map((line) => split(line, "chars"));
       // The thesis holds React Bits RotatingText, so it moves as one block (never split).
       gsap.timeline({ onComplete: () => { names.forEach(revert); } })
@@ -64,7 +92,7 @@ export default function Choreography() {
     }
 
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    if (!reduced) mm.add("all", () => {
       const once = { start: "top 86%", once: true } as const;
 
       if (hero) {
@@ -105,7 +133,7 @@ export default function Choreography() {
       });
       gsap.utils.toArray<HTMLElement>(".section-heading h2, .semantic-lab h2, .about h2, .research-question").forEach((heading) => {
         const instance = split(heading, "words", { noMask: true });
-        gsap.from(instance.words, { opacity: 0, yPercent: 35, filter: blur(7), duration: 1.2, stagger: 0.06, scrollTrigger: { trigger: heading, ...once }, onComplete: () => revert(instance) });
+        reveal(instance.words, { opacity: 0, yPercent: 35 }, 7, { duration: 1.2, stagger: 0.06, onComplete: () => revert(instance) }, { trigger: heading, start: once.start });
       });
       gsap.utils.toArray<HTMLElement>(".project-number").forEach((number) => {
         gsap.from(number, { yPercent: 70, opacity: 0, duration: 1.1, ease: "lab-expo", scrollTrigger: { trigger: number, ...once } });
@@ -120,7 +148,7 @@ export default function Choreography() {
       ].join(",")).filter((paragraph) => !paragraph.matches(scrubbed) && !paragraph.closest(".case-study"));
       [...new Set(prose)].forEach((paragraph) => {
         const instance = split(paragraph, "lines", { noMask: true });
-        gsap.from(instance.lines, { opacity: 0, y: 22, filter: blur(4), duration: 1.1, stagger: 0.09, scrollTrigger: { trigger: paragraph, start: "top 90%", once: true }, onComplete: () => revert(instance) });
+        reveal(instance.lines, { opacity: 0, y: 22 }, 4, { duration: 1.1, stagger: 0.09, onComplete: () => revert(instance) }, { trigger: paragraph, start: "top 90%" });
       });
       gsap.utils.toArray<HTMLElement>(".project-copy, .audio-lab > div:first-child, .about-copy, .semantic-design, .contact-invitation").forEach((block) => {
         const items = [...block.querySelectorAll(":scope > .metrics, :scope > .tags, :scope > .text-links, :scope > .actions, :scope > .education, :scope > .source-link, :scope > dl, :scope > ol, :scope > h4, :scope > .semantic-legend, :scope > .paper-study, :scope > a")];
@@ -196,7 +224,8 @@ export default function Choreography() {
         const text = statement.querySelector<HTMLElement>(".statement-text")!;
         const words = split(text, "words", { noMask: true });
         gsap.timeline({ scrollTrigger: { trigger: statement, start: "top top", end: "+=150%", scrub: 0.6, pin: true, anticipatePin: 1 } })
-          .fromTo(words.words, { opacity: 0.08, filter: blur(6), yPercent: 30 }, { opacity: 1, filter: "blur(0px)", yPercent: 0, stagger: 0.12, ease: "none" })
+          // Opacity and rise only: a scrubbed blur re-rasterised every word on every scroll frame.
+          .fromTo(words.words, { opacity: 0.08, yPercent: 30 }, { opacity: 1, yPercent: 0, stagger: 0.12, ease: "none" })
           .fromTo(text.querySelectorAll("em"), { color: "#f2f0ec" }, { color: "#ff3d9a", stagger: 0.25, duration: 0.6, ease: "none" }, ">-0.6")
           .fromTo(statement.querySelector(".statement-rule i"), { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0)
           .fromTo(statement.querySelectorAll(".statement-kicker span"), { opacity: 0.2 }, { opacity: 1, stagger: 0.3, ease: "none" }, 0);
@@ -209,7 +238,7 @@ export default function Choreography() {
     });
 
     // Fine pointers: a soft fuchsia spotlight follows the pointer across evidence panels.
-    mm.add("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)", () => {
+    if (!reduced) mm.add("(hover: hover) and (pointer: fine)", () => {
       let frame = 0;
       let last: PointerEvent | null = null;
       const spotlight = (event: PointerEvent) => {
@@ -230,7 +259,7 @@ export default function Choreography() {
 
     // Feedback for the evidence figures' own selections (<= 220ms).
     const onPrivacy = (event: Event) => {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (isReduced()) return;
       const chart = event.target as HTMLElement;
       const guide = chart.querySelector(".privacy-selection-guide");
       const detail = (event as CustomEvent<{ offsetX?: number }>).detail;
@@ -240,7 +269,7 @@ export default function Choreography() {
     };
     const onInspect = (event: Event) => {
       const target = (event as CustomEvent<{ target?: Element }>).detail?.target;
-      if (!target || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!target || isReduced()) return;
       gsap.fromTo(target, { y: 4, opacity: 0.55 }, { y: 0, opacity: 1, duration: 0.22, clearProps: "transform,opacity" });
     };
     // A focused control and its ancestors stop moving at once.
@@ -279,7 +308,7 @@ export default function Choreography() {
       document.removeEventListener("focusin", onFocus);
       document.removeEventListener("toggle", onToggle, true);
     };
-  }, []);
+  }, { dependencies: [reducedChoice], revertOnUpdate: true });
 
   return null;
 }

@@ -16,6 +16,7 @@ import {
   type RefObject
 } from 'react';
 import './VariableProximity.css';
+import { isLite, isReduced } from '../lib/motion';
 
 type Falloff = 'linear' | 'exponential' | 'gaussian';
 
@@ -187,8 +188,10 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
     const growth = (Number(scale) || 1) - 1;
     const rise = Number(lift) || 0;
     const transformed = growth !== 0 || rise !== 0;
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const waving = idleWave && !reduced;
+    const reduced = isReduced();
+    // Local change: no idle wave without a GPU (it re-lays out text every frame).
+    const waving = idleWave && !reduced && !isLite();
+    let lastScroll = -Infinity;
     let frame = 0;
     let lastTime = 0;
     let dirty = true;
@@ -273,7 +276,8 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
       }
 
       if (nearAny) lastNear = now;
-      const idle = waving && visible && !nearAny && now - lastNear > 500;
+      // Local change: the wave rests while the page scrolls, so scrolling never pays for text layout.
+      const idle = waving && visible && !nearAny && now - lastNear > 500 && now - lastScroll > 450;
       const goal = idle ? 1 : 0;
       waveMix += (goal - waveMix) * (1 - Math.exp(-delta / 600));
       if (Math.abs(goal - waveMix) < 0.002) waveMix = goal;
@@ -361,7 +365,8 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
     window.addEventListener('touchmove', handleTouchMove, { passive: true });
     window.addEventListener('touchend', handleLeave);
     window.addEventListener('touchcancel', handleLeave);
-    window.addEventListener('scroll', schedule, { capture: true, passive: true });
+    const onScroll = () => { lastScroll = performance.now(); schedule(); };
+    window.addEventListener('scroll', onScroll, { capture: true, passive: true });
     window.addEventListener('resize', relayout);
     root.addEventListener('mouseleave', handleLeave);
 
@@ -384,7 +389,7 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
       window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('touchend', handleLeave);
       window.removeEventListener('touchcancel', handleLeave);
-      window.removeEventListener('scroll', schedule, { capture: true });
+      window.removeEventListener('scroll', onScroll, { capture: true });
       window.removeEventListener('resize', relayout);
       root.removeEventListener('mouseleave', handleLeave);
     };

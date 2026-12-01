@@ -2,7 +2,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { useReduced } from "../lib/hooks";
+import { useHydrated, useReduced } from "../lib/hooks";
+import { isReduced } from "../lib/motion";
 import { velocity } from "../lib/velocity";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -47,24 +48,31 @@ function LenisBridge() {
 /**
  * Lenis smooth scrolling, driven from GSAP's ticker so ScrollTrigger and the
  * glide never disagree. Off under reduced motion (native scrolling instead).
+ * Lenis mounts beside the page, never around it: wrapping would change the tree
+ * shape when motion is toggled and remount the whole page.
  */
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   const reduced = useReduced();
+  const hydrated = useHydrated();
   const lenisRef = useRef<LenisRef>(null);
+  const smooth = hydrated && !reduced && !isReduced();
 
   useEffect(() => {
-    if (reduced) return;
+    if (!smooth) return;
     const update = (time: number) => lenisRef.current?.lenis?.raf(time * 1000);
     gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
     return () => gsap.ticker.remove(update);
-  }, [reduced]);
+  }, [smooth]);
 
-  if (reduced) return <>{children}</>;
   return (
-    <ReactLenis root ref={lenisRef} options={{ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true, autoRaf: false }}>
-      <LenisBridge />
+    <>
+      {smooth && (
+        <ReactLenis root ref={lenisRef} options={{ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true, autoRaf: false }}>
+          <LenisBridge />
+        </ReactLenis>
+      )}
       {children}
-    </ReactLenis>
+    </>
   );
 }

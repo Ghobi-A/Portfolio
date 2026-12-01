@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useHydrated } from "../lib/hooks";
+import MotionToggle from "./MotionToggle";
 import Roll from "./Roll";
 
 const LINKS = [
@@ -33,6 +34,7 @@ export default function Header() {
         <a className="brand" href="#top" aria-label="Ghobikan Aravindan, back to top">
           <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span><span className="brand-wordmark">Ghobikan Aravindan</span>
         </a>
+        <MotionToggle />
         <button ref={button} className="menu-button" type="button" aria-expanded={open} aria-controls="primary-nav" hidden={!hydrated} onClick={() => setOpen((was) => !was)}>
           Menu <span aria-hidden="true">{open ? "−" : "+"}</span>
         </button>

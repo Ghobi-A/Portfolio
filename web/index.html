@@ -9,15 +9,27 @@
     <meta name="theme-color" content="#0A0A0B" />
     <!-- METADATA:END -->
     <script>
-      /* Reserve the slat field only on devices that can render it. */
+      /* Before first paint: the motion choice (header toggle, else the system
+         setting) and whether a GPU is drawing. Without one (hardware
+         acceleration off, software WebGL) motion stays but blur and the
+         shader field are dropped: they are what makes software rendering stutter. */
       (() => {
-        if (navigator.connection?.saveData || (navigator.deviceMemory ?? 8) < 2) return;
+        const root = document.documentElement;
+        let pref = null;
+        try { pref = localStorage.getItem('portfolio-motion'); } catch {}
+        if (pref === 'reduced' || (pref !== 'full' && matchMedia('(prefers-reduced-motion: reduce)').matches)) root.setAttribute('data-reduced', '');
+        let gpu = false;
         try {
           const context = document.createElement('canvas').getContext('webgl2');
-          if (!context) return;
-          context.getExtension('WEBGL_lose_context')?.loseContext();
-          document.documentElement.classList.add('has-field');
+          if (context) {
+            const info = context.getExtension('WEBGL_debug_renderer_info');
+            const renderer = String(info ? context.getParameter(info.UNMASKED_RENDERER_WEBGL) : context.getParameter(context.RENDERER));
+            gpu = !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
+            context.getExtension('WEBGL_lose_context')?.loseContext();
+          }
         } catch {}
+        if (!gpu) root.setAttribute('data-lite', '');
+        if (gpu && !navigator.connection?.saveData && (navigator.deviceMemory ?? 8) >= 2) root.classList.add('has-field');
       })();
     </script>
   </head>

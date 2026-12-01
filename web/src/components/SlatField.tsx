@@ -37,7 +37,8 @@ interface FieldProps extends SlatState {
 
 function Field({ mode, noise, ranked, step, reduced, compact, surface }: FieldProps) {
   const material = useRef<ShaderMaterial>(null);
-  const { gl, invalidate } = useThree();
+  const { gl, invalidate, setDpr, size } = useThree();
+  const budget = useRef({ frames: 0, time: 0, dpr: 0 });
   const pointer = useRef(new Vector2(-9999, -9999));
   const uniforms = useMemo(
     () => ({
@@ -94,8 +95,26 @@ function Field({ mode, noise, ranked, step, reduced, compact, surface }: FieldPr
     invalidate();
   }, [reduced, mode, noise, ranked, step, uniforms, invalidate]);
 
+  // Pixel budget: at most ~2.1M shaded pixels, whatever the screen size or density.
+  useEffect(() => {
+    const ceiling = Math.min(window.devicePixelRatio || 1, compact ? 1.25 : 1.5);
+    const dpr = Math.max(0.6, Math.min(ceiling, Math.sqrt(2.1e6 / Math.max(1, size.width * size.height))));
+    budget.current = { frames: 0, time: 0, dpr };
+    setDpr(dpr);
+  }, [size.width, size.height, compact, setDpr]);
+
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
+    // Adaptive resolution: if frames average over ~22ms, render the field at lower
+    // resolution (never below 0.6) so the page around it keeps scrolling smoothly.
+    const b = budget.current;
+    if (!reduced && b.dpr > 0.6) {
+      b.frames += 1; b.time += dt;
+      if (b.frames >= 90) {
+        if (b.time / b.frames > 0.022) { b.dpr = Math.max(0.6, b.dpr - 0.25); setDpr(b.dpr); }
+        b.frames = 0; b.time = 0;
+      }
+    }
     const u = uniforms;
     gl.getDrawingBufferSize(u.uRes.value);
     u.uPR.value = state.viewport.dpr;

@@ -8,6 +8,7 @@ import Featured from "./components/Featured";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
+import MotionDebug from "./components/MotionDebug";
 import SmoothScroll from "./components/SmoothScroll";
 import Statement from "./components/Statement";
 import WorkHeading from "./components/WorkHeading";
@@ -50,6 +51,7 @@ export default function App() {
       </main>
       <footer id="contact" className="contact"><ContactBody /></footer>
       <Cursor />
+      <MotionDebug />
       <Choreography />
     </SmoothScroll>
   );

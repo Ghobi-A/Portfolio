@@ -555,10 +555,15 @@ h4.panel-title { color: var(--pink); }
   .lab-enhanced .lifecycle { padding-bottom: 6.4em; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-}
+/* Reduced motion: the header choice, else the system setting (html[data-reduced],
+   set before first paint). */
+html[data-reduced] { scroll-behavior: auto; }
+html[data-reduced] *, html[data-reduced] *::before, html[data-reduced] *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+
+/* No GPU (hardware acceleration off or software WebGL): motion stays, but the
+   effects that software rendering cannot keep up with are removed. */
+html[data-lite] .header, html[data-lite] .collection-index { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10, 10, 11, .96); }
+html[data-lite] .text-rotate-element { filter: none !important; }
 
 /* ===================================================== kinetic layer ==== */
 /* Marquee: two rows of real methods and verbs. JS drives speed and direction
@@ -643,13 +648,11 @@ h4.panel-title { color: var(--pink); }
 a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-100%); }
 
 /* Cursor companion: an extra ring for fine pointers. The system cursor stays. */
-.cursor { position: fixed; left: 0; top: 0; z-index: 90; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--pink); pointer-events: none; display: grid; place-items: center; mix-blend-mode: normal; transition: width .35s var(--out), height .35s var(--out), margin .35s var(--out), background-color .3s; }
-.cursor span { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bg); transform: scale(.4); transition: transform .35s var(--out); white-space: nowrap; }
-.cursor.is-label { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
-.cursor.is-label span { transform: scale(1); }
+.cursor { position: fixed; left: 0; top: 0; z-index: 90; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--pink); pointer-events: none; display: grid; place-items: center; transform: scale(.13); transition: background-color .3s, box-shadow .3s; }
+.cursor span { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bg); white-space: nowrap; }
 .cursor:not(.is-label) span { visibility: hidden; }
 .cursor.is-hidden { visibility: hidden; }
-.cursor.is-hover { width: 38px; height: 38px; margin: -19px 0 0 -19px; background: transparent; box-shadow: inset 0 0 0 1px var(--pink); }
+.cursor.is-hover { background: transparent; box-shadow: inset 0 0 0 2px var(--pink); }
 
 @media (max-width: 1080px) {
   .featured { grid-template-columns: minmax(0, 1fr); }
@@ -677,7 +680,6 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 
 /* ---- Kinetic text, pinned statement, image distortion (React Bits / R3F) ---- */
 .stage-thesis .text-rotate, .thesis-rotate { display: inline-flex; color: var(--pink); font-style: italic; font-weight: 500; }
-.stage-thesis .text-rotate-element { will-change: transform, filter; }
 .giant .variable-proximity, .contact h2 .variable-proximity { font: inherit; }
 .contact h2 { overflow: hidden; padding-bottom: .06em; }
 
@@ -812,7 +814,7 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 ::view-transition-new(root) { animation: page-in .45s var(--out) both; }
 @keyframes page-out { to { opacity: .001; transform: translateY(-10px); } }
 @keyframes page-in { from { opacity: .001; transform: translateY(14px); } }
-@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+html[data-reduced]::view-transition-old(root), html[data-reduced]::view-transition-new(root) { animation: none; }
 
 /* ---- Readability pass: secondary copy brighter, larger, held to a comfortable measure. */
 .audio-lab > div > p:not(.eyebrow):not(.problem), .semantic-lab .audio-lab > div > p:not(.problem):not(.protocol-status) { color: #cfcdc8; font-size: 17.5px; line-height: 1.66; max-width: 60ch; }
@@ -836,3 +838,22 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 .ea-frr circle { fill: var(--pink); stroke: var(--bg); stroke-width: 2; transition: r .2s var(--out); }
 .ea-frr circle.is-hovered { r: 6; stroke: var(--ink); }
 .ea-frr .plot-label text { font-size: 13px; }
+
+/* ============================================== motion toggle & debug ==== */
+.motion-toggle { order: 2; margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 13px; letter-spacing: .02em; cursor: pointer; transition: color .2s var(--out), border-color .2s var(--out); }
+.motion-toggle:hover, .motion-toggle:focus-visible { color: var(--ink); border-color: var(--pink); }
+.motion-toggle-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 3px rgba(255, 61, 154, .18); }
+.motion-toggle.is-off .motion-toggle-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.motion-toggle small { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+.header-inner > #primary-nav { order: 3; }
+.header-inner > .menu-button { order: 4; }
+.motion-toggle { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 760px) { .motion-toggle { min-height: 40px; padding: 4px 10px; gap: 6px; font-size: 12px; } .motion-toggle small { display: none; } .header-inner { gap: 10px; } }
+/* Narrowest phones: the word "Motion" is hidden visually but still read out. */
+@media (max-width: 360px) { .motion-toggle-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+.motion-debug { position: fixed; right: 12px; bottom: 12px; z-index: 120; width: min(360px, calc(100vw - 24px)); padding: 14px 16px; border: 1px solid var(--pink); border-radius: 10px; background: rgba(10, 10, 11, .96); color: var(--ink); font-size: 12px; line-height: 1.45; }
+.motion-debug b { display: block; margin-bottom: 8px; color: var(--pink); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.motion-debug dl { display: grid; gap: 4px; margin: 0; }
+.motion-debug div { display: grid; grid-template-columns: 11em 1fr; gap: 8px; }
+.motion-debug dt { color: var(--muted); }
+.motion-debug dd { margin: 0; overflow-wrap: anywhere; }

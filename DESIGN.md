@@ -351,3 +351,22 @@ The homepage moved to React so the owner can build with Motion, React Bits and R
   - Dashboard bars are focusable, with a live value readout, and grow in on each page switch.
 - **Cross-page transitions.** `@view-transition { navigation: auto }` fades and lifts between the homepage and the subpages where supported.
 - **Readability.** Secondary copy (Audio Lab, Semantic Drift, method cards, captions, bench notes) is brighter and larger and held to 56–62ch.
+
+## Motion audit — 1 December 2026
+
+Why motion could be missing or choppy on a visitor's computer, and what changed.
+
+1. **Missing entirely: the device's reduced-motion setting.** Every animation followed `prefers-reduced-motion` with no override. On Windows that is *Settings › Accessibility › Visual effects › Animation effects*. "Adjust for best performance", some battery profiles and remote-desktop sessions also turn it off. When it was off, Lenis, GSAP, the cursor and the shader all stopped. The header now has **Motion on/off**. It defaults to the device setting, says "system" when that is the reason, and remembers an explicit choice (`localStorage` key `portfolio-motion`). `web/src/lib/motion.ts` is the single source of truth. The head script sets `html[data-reduced]` before first paint, and CSS keys off that attribute instead of the media query. Changing the choice re-runs the choreography (`useGSAP` with `revertOnUpdate`) without remounting the page, because Lenis now mounts beside the app, not around it. Subpages read the same choice.
+2. **Choppy: about 190 elements waiting off screen with a blur filter.** `gsap.from()` applies its start state immediately, so every not-yet-revealed line of prose and heading word sat blurred below the fold. Each filtered element needs its own effect node and is re-rasterised as the page scrolls. Blur is now added only when a reveal starts; resting filtered elements fell from 192 to 26. The pinned statement's scrubbed per-word blur, about 30 words re-rasterised on every scroll frame, became opacity and rise only.
+3. **Choppy: layout work during scroll.** The cursor animated `width`, `height` and `margin`, under both a CSS transition and a Motion spring; it now animates `scale` only. The VariableProximity idle wave rewrites font axes and relays out text every frame; it now rests while the page scrolls. `useMedia` resubscribed its media listeners on every render.
+4. **Choppy without a GPU: lite mode.** The head script reads the WebGL renderer. With no GPU (SwiftShader, llvmpipe, Microsoft Basic Render, or no WebGL2, which usually means hardware acceleration is off), `html[data-lite]` keeps motion but drops blur, backdrop blur and the shader field.
+5. **Shader cost on large or high-DPI screens.** The slat field now has a budget of about 2.1M shaded pixels and steps its resolution down (to a 0.6 minimum) when frames average over 22 ms.
+
+Measured with headless Chromium at 1536×864 @1.25 under 4× CPU throttling, in a scripted wheel scroll through the page:
+- **GPU path:** main-thread long tasks fell from 2,288 ms to 1,308 ms, and frames over 33 ms from about 314 to about 169.
+- **Lite path:** long tasks were 156 ms.
+- **Unthrottled:** smooth below the hero.
+
+Headless Chromium draws WebGL in software, so its hero numbers overstate what a real GPU pays.
+
+**Diagnosis on any computer:** open the site with `?motion-debug`. A panel then reports the motion state and its source, whether a GPU is drawing, the renderer, the shader, Lenis and the live frame rate.
