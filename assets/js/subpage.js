@@ -4,7 +4,12 @@
  *   (softly blurred on desktop), in reading order. Anything already on screen at
  *   load joins a short opening sequence.
  * - Dashboard bars become focusable; hover, focus or tap states the exact value.
- * Content is fully visible without this script, and reduced motion skips it. */
+ * - Every chart on every subpage: marks grow or draw in as the chart arrives; a
+ *   tooltip fades in over any mark that carries a value (SVG <title> or title
+ *   attribute), the other marks dim, and line charts get a crosshair that snaps
+ *   to the nearest point. Touch shows the same tooltip on tap.
+ * Content is fully visible without this script, and reduced motion skips the
+ * movement (the tooltips stay). */
 (() => {
   "use strict";
   // The homepage's header choice ("Motion on/off") applies here too; else the device setting.
@@ -49,7 +54,7 @@
   };
 
   // Fade-up reveals for long-form pages.
-  const root = document.querySelector(".case-page, .ai-case, .methodology");
+  const root = document.querySelector(".case-page, .ai-case, .methodology, .td-noir main");
   if (root && !reduced && "IntersectionObserver" in window) {
     const targets = [...root.querySelectorAll(":scope > *, .architecture > div, .ai-proof > div, li, tr")]
       .filter((el) => !el.matches("script, style, .skip-link, ol, ul, tbody, thead, table") && el.getBoundingClientRect().height > 0);
@@ -110,4 +115,145 @@
     new MutationObserver(enhance).observe(content, { childList: true });
     enhance();
   }
+
+  // ---------------------------------------------------------------- charts --
+  const charted = (svg) => svg.getBoundingClientRect().width >= 160 && !svg.closest(".sub-header, .sub-brand, a, button");
+
+  // Entrance: bars grow from their baseline, lines draw, points pop in.
+  const entered = new WeakSet();
+  const animateChart = (svg) => {
+    if (reduced || entered.has(svg) || !svg.animate) return;
+    entered.add(svg);
+    const ease = "cubic-bezier(.16,1,.3,1)";
+    svg.querySelectorAll("rect").forEach((rect, i) => {
+      const height = rect.getBBox ? rect.getBBox().height : 0;
+      if (height < 2) return;
+      rect.style.transformBox = "fill-box";
+      rect.style.transformOrigin = "50% 100%";
+      rect.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 800, delay: 80 + Math.min(i, 14) * 45, easing: ease, fill: "backwards" });
+    });
+    svg.querySelectorAll("polyline, path").forEach((line) => {
+      const style = getComputedStyle(line);
+      if (style.fill !== "none" || !line.getTotalLength) return;
+      let length = 0;
+      try { length = line.getTotalLength(); } catch (error) { return; }
+      if (length < 40) return;
+      line.animate([{ strokeDasharray: `${length}`, strokeDashoffset: `${length}` }, { strokeDasharray: `${length}`, strokeDashoffset: "0" }], { duration: 1100, delay: 150, easing: "cubic-bezier(.77,0,.175,1)" });
+    });
+    svg.querySelectorAll("circle").forEach((dot, i) => {
+      dot.style.transformBox = "fill-box";
+      dot.style.transformOrigin = "50% 50%";
+      dot.animate([{ opacity: 0, transform: "scale(.2)" }, { opacity: 1, transform: "scale(1)" }], { duration: 450, delay: 300 + Math.min(i, 40) * 12, easing: ease, fill: "backwards" });
+    });
+  };
+  const chartIO = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) { chartIO.unobserve(entry.target); animateChart(entry.target); } });
+  }, { rootMargin: "0px 0px -10% 0px" }) : null;
+  const watch = (scope) => {
+    scope.querySelectorAll?.("svg").forEach((svg) => { if (!entered.has(svg) && charted(svg)) chartIO?.observe(svg); });
+  };
+
+  // Tooltip, dimming and crosshair, delegated so charts drawn later are covered.
+  const tip = document.createElement("div");
+  tip.className = "sub-tip";
+  tip.setAttribute("aria-hidden", "true");
+  const cross = document.createElement("div");
+  cross.className = "sub-cross";
+  cross.setAttribute("aria-hidden", "true");
+  document.body.append(tip, cross);
+  const label = (el) => {
+    if (el.dataset && el.dataset.tip !== undefined) return el.dataset.tip;
+    const own = el instanceof SVGElement ? [...el.children].find((c) => c.tagName.toLowerCase() === "title") : null;
+    if (own) {
+      el.setAttribute("data-tip", own.textContent.trim());
+      if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", own.textContent.trim());
+      own.remove(); // stop the browser's own tooltip doubling up
+      return el.dataset.tip;
+    }
+    if (el.hasAttribute && el.hasAttribute("title") && el.closest("svg, .bars, .chart, .panel, figure")) {
+      el.setAttribute("data-tip", el.getAttribute("title"));
+      if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", el.getAttribute("title"));
+      el.removeAttribute("title");
+      return el.dataset.tip;
+    }
+    return null;
+  };
+  const markFor = (target) => {
+    for (let el = target; el && el !== document.body; el = el.parentElement || el.parentNode) {
+      if (!(el instanceof Element)) break;
+      if (el.matches("svg") && !el.parentElement?.closest("svg")) return null;
+      if (label(el) !== null) return el;
+    }
+    return null;
+  };
+  let hot = null;
+  let hotSvg = null;
+  const clear = () => {
+    tip.classList.remove("is-on");
+    cross.classList.remove("is-on");
+    hot?.classList.remove("is-hot");
+    hotSvg?.classList.remove("is-probing");
+    hot = null; hotSvg = null;
+  };
+  const show = (mark, x, y, snapX) => {
+    if (hot !== mark) {
+      hot?.classList.remove("is-hot");
+      mark.classList.add("is-hot");
+      hot = mark;
+      tip.textContent = mark.dataset.tip;
+    }
+    const svg = mark.closest("svg");
+    if (hotSvg !== svg) { hotSvg?.classList.remove("is-probing"); svg?.classList.add("is-probing"); hotSvg = svg; }
+    if (snapX !== undefined && svg) {
+      const box = svg.getBoundingClientRect();
+      cross.style.transform = `translate(${snapX}px, ${box.top}px)`;
+      cross.style.height = `${box.height}px`;
+      cross.classList.add("is-on");
+    } else cross.classList.remove("is-on");
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    const left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2));
+    const top = y - h - 16 > 8 ? y - h - 16 : y + 20;
+    tip.style.transform = `translate(${left}px, ${top}px)`;
+    tip.classList.add("is-on");
+  };
+  // Line charts: snap to the nearest point that carries a value.
+  const snap = (svg, clientX) => {
+    const points = [...svg.querySelectorAll("circle")].filter((c) => label(c) !== null);
+    if (points.length < 4) return null;
+    let best = null, distance = Infinity;
+    points.forEach((p) => { const r = p.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - clientX); if (d < distance) { distance = d; best = p; } });
+    return best;
+  };
+  let pending = null, raf = 0;
+  const probe = () => {
+    raf = 0;
+    const event = pending;
+    if (!event) return;
+    const target = event.target;
+    const svg = target instanceof Element ? target.closest("svg") : null;
+    const point = svg && charted(svg) ? snap(svg, event.clientX) : null;
+    if (point) {
+      const r = point.getBoundingClientRect();
+      show(point, r.left + r.width / 2, r.top, r.left + r.width / 2);
+      return;
+    }
+    const mark = target instanceof Element ? markFor(target) : null;
+    if (!mark) { clear(); return; }
+    const r = mark.getBoundingClientRect();
+    show(mark, mark.matches(".bar") ? event.clientX : r.left + r.width / 2, mark.matches(".bar") ? r.top : r.top);
+  };
+  document.addEventListener("pointermove", (event) => { pending = event; if (!raf) raf = requestAnimationFrame(probe); }, { passive: true });
+  document.addEventListener("pointerdown", (event) => { if (event.pointerType !== "mouse") { pending = event; probe(); } }, { passive: true });
+  addEventListener("scroll", clear, { passive: true });
+  document.addEventListener("focusin", (event) => {
+    const mark = event.target instanceof Element ? markFor(event.target) : null;
+    if (mark) { const r = mark.getBoundingClientRect(); show(mark, r.left + r.width / 2, r.top); }
+  });
+  document.addEventListener("focusout", clear);
+
+  watch(document);
+  new MutationObserver((records) => records.forEach((record) => record.addedNodes.forEach((node) => {
+    if (node.nodeType !== 1) return;
+    if (node.matches("svg")) { if (charted(node)) chartIO?.observe(node); } else watch(node);
+  }))).observe(document.body, { childList: true, subtree: true });
 })();

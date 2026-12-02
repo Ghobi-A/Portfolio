@@ -14,6 +14,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useReduced } from "../lib/hooks";
 import { isLite, isReduced } from "../lib/motion";
+import { CHART_AREAS } from "../lib/chartLab";
 import { velocity } from "../lib/velocity";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, CustomEase);
@@ -237,24 +238,30 @@ export default function Choreography() {
       return () => { stopLean(); splits.forEach((instance) => instance.revert()); splits.clear(); };
     });
 
-    // Fine pointers: a soft fuchsia spotlight follows the pointer across evidence panels.
+    // Fine pointers: a soft fuchsia spotlight follows the pointer, but only fades in
+    // while it is over a chart or chart explorer; elsewhere it fades out.
     if (!reduced) mm.add("(hover: hover) and (pointer: fine)", () => {
       let frame = 0;
       let last: PointerEvent | null = null;
+      let lit: HTMLElement | null = null;
       const spotlight = (event: PointerEvent) => {
         last = event;
         if (frame) return;
         frame = requestAnimationFrame(() => {
           frame = 0;
-          const panel = (last?.target as HTMLElement | null)?.closest?.<HTMLElement>(".evidence-panel");
+          const target = last?.target as HTMLElement | null;
+          const panel = target?.closest?.(CHART_AREAS) ? target.closest<HTMLElement>(".evidence-panel") : null;
+          if (lit !== panel) { lit?.classList.remove("is-lit"); panel?.classList.add("is-lit"); lit = panel; }
           if (!panel || !last) return;
           const rect = panel.getBoundingClientRect();
           panel.style.setProperty("--spot-x", `${last.clientX - rect.left}px`);
           panel.style.setProperty("--spot-y", `${last.clientY - rect.top}px`);
         });
       };
+      const off = () => { lit?.classList.remove("is-lit"); lit = null; };
       document.addEventListener("pointermove", spotlight, { passive: true });
-      return () => document.removeEventListener("pointermove", spotlight);
+      document.documentElement.addEventListener("pointerleave", off);
+      return () => { off(); document.removeEventListener("pointermove", spotlight); document.documentElement.removeEventListener("pointerleave", off); };
     });
 
     // Feedback for the evidence figures' own selections (<= 220ms).

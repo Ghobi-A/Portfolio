@@ -166,3 +166,18 @@ body.noir-dashboard {
 html[data-reduced] { scroll-behavior: auto; }
 html[data-reduced] *, html[data-reduced] *::before, html[data-reduced] *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 html[data-lite] .sub-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10, 10, 11, .97); }
+
+/* Chart tooltips, crosshair and dimming on every subpage (assets/js/subpage.js). */
+.sub-tip { position: fixed; left: 0; top: 0; z-index: 200; max-width: min(320px, calc(100vw - 16px)); padding: 9px 12px; border: 1px solid var(--n-pink, #ff3d9a); border-radius: 8px; background: rgba(10, 10, 11, .96); color: #f2f0ec; font: 500 13px/1.45 "Inter Tight", system-ui, sans-serif; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; transition: opacity .22s ease; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+.sub-tip.is-on { opacity: 1; }
+.sub-cross { position: fixed; left: 0; top: 0; z-index: 150; width: 1px; border-left: 1px dashed rgba(255, 61, 154, .7); pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+.sub-cross.is-on { opacity: 1; }
+svg [data-tip] { transition: opacity .2s ease, stroke-width .2s ease; cursor: crosshair; }
+svg.is-probing [data-tip]:not(.is-hot) { opacity: .4; }
+svg circle.is-hot { stroke: #ff3d9a; stroke-width: 3px; r: 5px; opacity: 1; }
+svg rect.is-hot, svg path.is-hot { opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 61, 154, .55)); }
+.bars:has(.is-hot) .bar:not(.is-hot) { opacity: .45; }
+.bars .bar { transition: opacity .2s ease; }
+.case-page tbody tr, .td-noir tbody tr { transition: background-color .2s ease; }
+.case-page tbody tr:hover, .td-noir tbody tr:hover { background: rgba(255, 61, 154, .07); }
+html[data-reduced] .sub-tip, html[data-reduced] .sub-cross { transition: none; }

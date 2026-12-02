@@ -1,9 +1,11 @@
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
+import { CHART_AREAS } from "../lib/chartLab";
 import { useFinePointer, useReduced } from "../lib/hooks";
 
-/** A fuchsia companion for fine pointers: a dot that grows into a labelled ring
- *  ("View", "Play", "Pulse") over [data-cursor] areas. The system cursor stays. */
+/** A fuchsia companion for fine pointers. It fades in only where it helps: as a
+ *  small reading light over charts, and as a labelled ring ("View") over
+ *  [data-cursor] areas. Elsewhere it fades out; the system cursor stays. */
 export default function Cursor() {
   const fine = useFinePointer();
   const reduced = useReduced();
@@ -27,7 +29,8 @@ export default function Cursor() {
       const target = event.target as HTMLElement;
       const hint = target.closest?.<HTMLElement>("[data-cursor]");
       setLabel(hint?.dataset.cursor ?? null);
-      setHover(!hint && !!target.closest?.("a, button, summary, [role='button'], [role='tab'], label"));
+      // Only shown where it helps: over charts (a reading light) and labelled previews.
+      setHover(!hint && !!target.closest?.(CHART_AREAS));
     };
     const leave = () => setShown(false);
     document.addEventListener("pointermove", move, { passive: true });
@@ -38,10 +41,10 @@ export default function Cursor() {
   if (!fine || reduced) return null;
   // One 76px circle, scaled: transforms stay on the compositor, where animating
   // width, height and margins relaid out the page on every frame.
-  const scale = label ? 1 : hover ? 38 / 76 : 10 / 76;
+  const scale = label ? 1 : hover ? 14 / 76 : 10 / 76;
   return (
-    <motion.div className={`cursor${label ? " is-label" : ""}${hover ? " is-hover" : ""}`} aria-hidden="true"
-      style={{ x: sx, y: sy, opacity: shown ? 1 : 0 }}
+    <motion.div className={`cursor${label ? " is-label" : ""}${hover ? " is-chart" : ""}${shown && (label || hover) ? " is-on" : ""}`} aria-hidden="true"
+      style={{ x: sx, y: sy }}
       animate={{ scale }}
       transition={{ type: "spring", stiffness: 420, damping: 30 }}>
       <motion.span animate={{ scale: label ? 1 : 0.4, opacity: label ? 1 : 0 }}>{label}</motion.span>

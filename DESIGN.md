@@ -370,3 +370,16 @@ Measured with headless Chromium at 1536×864 @1.25 under 4× CPU throttling, in 
 Headless Chromium draws WebGL in software, so its hero numbers overstate what a real GPU pays.
 
 **Diagnosis on any computer:** open the site with `?motion-debug`. A panel then reports the motion state and its source, whether a GPU is drawing, the renderer, the shader, Lenis and the live frame rate.
+
+## Chart explorers and calmer pointer effects — 2 December 2026
+
+- **Explorers (`web/src/lib/chartLab.ts`).** Each sits under its homepage chart:
+  - *Privacy:* an ε slider reads any line at any point. It switches between the drawn guide, a log-linear and a plateau least-squares fit, and "Your line" (two sliders, compared with the best straight fit, with "Snap to best fit"). Residuals are drawn on the chart, and pointing at the chart moves the slider.
+  - *Spark partitions:* an Amdahl's-law curve with a serial-fraction slider and a least-squares snap.
+  - *EdgeAuth:* expected owner lock-outs for a chosen number of unlocks a day.
+  - *TensorFlow input:* reading time for any dataset size.
+
+  Fits stay inside the measured range, and each panel states what the numbers are not.
+- **Shared line models.** These live in `web/src/lib/privacyModel.ts`, which the hover probe also uses, so the tooltip rides whichever line is selected.
+- **Calmer pointer effects.** The featured preview frame no longer tilts or follows the pointer. The cursor light and the panel spotlight fade in only over charts and explorers (`CHART_AREAS`); elsewhere they fade out.
+- **Subpages (`assets/js/subpage.js`).** Every chart gets an entrance (bars grow, lines draw, points pop), a fading tooltip from its SVG `<title>`/`title` values, dimming of the other marks, and a snapping crosshair on line charts. Touchline Dynamics now loads the script too.

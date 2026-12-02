@@ -8,6 +8,7 @@ export const RAIL = [
   ["#file-di", "DI—02", "Image ML"],
   ["#file-cd", "CD—03", "Crestbound"],
   ["#experimental", "CA—06", "Audio lab"],
+  ["#file-td", "TD—10", "Touchline"],
 ] as const;
 
 /** Sticky project rail. The current item is tracked by lib/evidence.ts. */

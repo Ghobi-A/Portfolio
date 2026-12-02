@@ -15,38 +15,11 @@
  * so these overlays are aria-hidden.
  */
 import { BUDGETS, REFERENCE_AUC, three } from "./bench";
+import { LOG_EPS, MODEL_LABEL, lineAt, lower, state, upper } from "./privacyModel";
 
 /* Geometry used by privacyChart.ts to draw the plot (its viewBox units). */
 const PLOT = { left: 72, right: 654, top: 48, bottom: 416, logMin: Math.log(0.25), logMax: Math.log(8) };
 
-/** Monotone cubic Hermite (Fritsch–Carlson), the same construction privacyChart.ts
- *  uses to draw its guide. Evaluated in (ln ε, AUC) space it traces the identical
- *  curve, because the construction is invariant under the plot's axis scaling. */
-function monotone(xs: number[], ys: number[]) {
-  const n = xs.length;
-  const d = xs.slice(1).map((x, i) => (ys[i + 1] - ys[i]) / (x - xs[i]));
-  const m = xs.map((_, i) => {
-    if (i === 0) return d[0];
-    if (i === n - 1) return d[n - 2];
-    if (d[i - 1] * d[i] <= 0) return 0;
-    const a = xs[i] - xs[i - 1];
-    const b = xs[i + 1] - xs[i];
-    return (3 * (a + b)) / ((2 * b + a) / d[i - 1] + (b + 2 * a) / d[i]);
-  });
-  return (x: number) => {
-    let i = 0;
-    while (i < n - 2 && x > xs[i + 1]) i++;
-    const h = xs[i + 1] - xs[i];
-    const t = (x - xs[i]) / h;
-    const t2 = t * t, t3 = t2 * t;
-    return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1];
-  };
-}
-
-const LOG_EPS = BUDGETS.map((b) => Math.log(Number(b.epsilon)));
-const guide = monotone(LOG_EPS, BUDGETS.map((b) => b.auc));
-const upper = monotone(LOG_EPS, BUDGETS.map((b) => b.high));
-const lower = monotone(LOG_EPS, BUDGETS.map((b) => b.low));
 const fmtEps = (eps: number) => (eps < 1 ? eps.toFixed(2) : eps < 10 ? eps.toFixed(1) : eps.toFixed(0));
 
 interface Reading { x: number; y: number; html: string; element?: Element | null; probe?: boolean }
@@ -144,16 +117,18 @@ export function initChartHover(): void {
         };
       }
 
-      // Between measurements: ride the drawn trend line.
-      const auc = guide(logEps);
-      const band = [lower(logEps), upper(logEps)];
+      // Between measurements: ride the selected line (the drawn guide unless a fit is chosen).
+      const model = state.model;
+      const auc = lineAt(model, logEps);
       const eps = Math.exp(logEps);
       const point = toScreen(toSvg.x, yOf(auc));
       const left = LOG_EPS.findIndex((value, index) => value <= logEps && logEps <= LOG_EPS[index + 1]);
       const near = BUDGETS[nearest];
+      figure.dispatchEvent(new CustomEvent("privacyprobe", { bubbles: true, detail: { logEps } }));
+      const band = model === "guide" ? `<span>band ≈${three(lower(logEps))}–${three(upper(logEps))}</span>` : "";
       return {
         x: point.x, y: point.y, element: null, probe: true,
-        html: `<b>Trend line · ε ${fmtEps(eps)}</b><span>ROC-AUC on the line <strong>≈${three(auc)}</strong></span><span>band ≈${three(band[0])}–${three(band[1])}</span><em>Interpolated between measured ε ${BUDGETS[left].epsilon} and ε ${BUDGETS[left + 1].epsilon}, not a measurement. Nearest measured: ε ${near.epsilon} = ${three(near.auc)}.</em>`,
+        html: `<b>${MODEL_LABEL[model]} · ε ${fmtEps(eps)}</b><span>ROC-AUC on the line <strong>≈${three(auc)}</strong></span>${band}<em>${model === "guide" ? "Interpolated" : "Read from the line"} between measured ε ${BUDGETS[left].epsilon} and ε ${BUDGETS[left + 1].epsilon}, not a measurement. Nearest measured: ε ${near.epsilon} = ${three(near.auc)}.</em>`,
       };
     });
   });

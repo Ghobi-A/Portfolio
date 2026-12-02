@@ -1,6 +1,6 @@
-import { AnimatePresence, motion, useMotionValue, useSpring, type Variants } from "motion/react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
 import { useRef, useState, type ReactNode } from "react";
-import { useFinePointer, useHydrated, useReduced } from "../lib/hooks";
+import { useHydrated, useReduced } from "../lib/hooks";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -12,6 +12,7 @@ const PROJECTS = [
   { id: "di", href: "#file-di", code: "DI—02", title: "Image ML Pipeline", kind: "Data engineering" },
   { id: "cd", href: "#file-cd", code: "CD—03", title: "Crestbound Duelists", kind: "Simulation" },
   { id: "ca", href: "#file-ca", code: "CA—06", title: "Creative Audio Lab", kind: "Experiment" },
+  { id: "td", href: "#file-td", code: "TD—10", title: "Touchline Dynamics", kind: "Sports analytics" },
 ] as const;
 type Id = (typeof PROJECTS)[number]["id"];
 
@@ -98,6 +99,15 @@ const PANELS: Record<Id, ReactNode> = {
       <Note>Chapter One playable in the browser · about 50 minutes · 500+ regression tests</Note>
     </>
   ),
+  td: (
+    <>
+      <Kicker>TD—10 / Bounce, or better football?</Kicker>
+      <Figure value="+12.7" note="points ahead of shot-level expected points in Carrick’s first 17 league games" />
+      <Bars rows={[["Points a match", "2.29", "76.3%"], ["Expected from chances", "≈1.5", "50%", true]]} />
+      <Pair><span>Chances conceded <b>1.32</b> → <b>1.15</b></span><span><b>500</b> matches</span></Pair>
+      <Note>Descriptive: the synthetic-control gate failed, so no causal claim · data to 28 Nov 2026</Note>
+    </>
+  ),
   ca: (
     <>
       <Kicker>CA—06 / Active experiment</Kicker>
@@ -111,34 +121,20 @@ const PANELS: Record<Id, ReactNode> = {
 };
 
 /**
- * Featured index: six large titles drive a live preview of each project.
+ * Featured index: the project titles drive a live preview of each project.
  * Hover or keyboard focus previews; on touch the first tap previews and the
  * second opens the project. Motion wipes the new panel in over the old one.
+ * The frame itself stays still, so the figures inside are easy to read.
  */
 export default function Featured() {
   const hydrated = useHydrated();
   const reduced = useReduced();
-  const fine = useFinePointer();
   const [current, setCurrent] = useState<Id>("dp");
   const touched = useRef(false);
-  const frame = useRef<HTMLDivElement>(null);
-  const rx = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
-  const ry = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
   const index = PROJECTS.findIndex((project) => project.id === current);
 
-  const tilt = (event: React.PointerEvent) => {
-    if (!fine || reduced || !frame.current) return;
-    const rect = frame.current.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    ry.set(Math.max(-7, Math.min(7, x * 10)));
-    rx.set(Math.max(-7, Math.min(7, -y * 10)));
-    frame.current.style.setProperty("--px", `${(x + 0.5) * 100}%`);
-    frame.current.style.setProperty("--py", `${(y + 0.5) * 100}%`);
-  };
-
   return (
-    <div className="featured" data-featured onPointerMove={tilt} onPointerLeave={() => { rx.set(0); ry.set(0); }}>
+    <div className="featured" data-featured>
       <ol className="featured-list">
         {PROJECTS.map((project) => (
           <li key={project.id}>
@@ -153,7 +149,7 @@ export default function Featured() {
         ))}
       </ol>
       <div className="featured-preview" aria-hidden="true">
-        <motion.div ref={frame} className="preview-frame" style={{ rotateX: rx, rotateY: ry, transformPerspective: 1100 }}>
+        <div className="preview-frame">
           <AnimatePresence initial={false}>
             <motion.div key={current} className="preview is-active" data-preview-panel={current}
               initial={hydrated && !reduced ? { clipPath: "inset(100% 0% 0% 0%)", zIndex: 2 } : false}
@@ -165,7 +161,7 @@ export default function Featured() {
               </motion.div>
             </motion.div>
           </AnimatePresence>
-        </motion.div>
+        </div>
         <p className="preview-hint"><span>{String(index + 1).padStart(2, "0")}</span> / {String(PROJECTS.length).padStart(2, "0")} · hover, tab or tap a title</p>
       </div>
     </div>

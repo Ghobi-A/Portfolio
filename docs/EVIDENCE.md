@@ -1,5 +1,9 @@
 # Project evidence ledger
 
+## Touchline Dynamics check — 2 December 2026
+
+The owner-authored Touchline section was checked against `football-managerial-dynamics` at `c791a65` (README and `docs/FINDINGS.md`). These match the source: 2.29 points a match, +12.7 points over shot-level expected, about +0.7 goals a match, chances conceded 1.32 → 1.15, +1.05 SD (p = 0.002), 1.45× central-box danger, 500 matches, and "no model beats the bookmaker". The featured-index preview uses only these figures, plus the page's own "about 1.5" expected points a match. The other repositories were rechecked and are unchanged since 1 December.
+
 ## Project refresh — 1 December 2026
 
 Every project repository was re-read at its current `main` (shallow clones; repository documentation, not rerun experiments). Unchanged since the 22 October refresh: **KH4** (`15598b4`, README blob `86cce17…` as before) and **Big-Data** (`6ab7aeb`, README blob `a3e2099…` as before). **EdgeAuth** (`9d93a4b`) only adds a planning note for deferred demographic FAR research, so no claim changes.

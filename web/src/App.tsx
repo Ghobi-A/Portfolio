@@ -17,6 +17,7 @@ import Projects from "./content/Projects";
 import Sections from "./content/Sections";
 import { initCaseStudies } from "./lib/caseStudies";
 import { initChartHover } from "./lib/chartHover";
+import { initChartLab } from "./lib/chartLab";
 import { initEvidence } from "./lib/evidence";
 import { initPrivacyCharts } from "./lib/privacyChart";
 
@@ -26,6 +27,7 @@ export default function App() {
   useEffect(() => {
     const stopCharts = initPrivacyCharts();
     const stopEvidence = initEvidence();
+    initChartLab();
     initChartHover();
     initCaseStudies();
     return () => { stopEvidence(); stopCharts(); };
