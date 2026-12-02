@@ -647,8 +647,7 @@ html[data-lite] .text-rotate-element { filter: none !important; }
 a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-100%); }
 
 /* Cursor companion: an extra ring for fine pointers. The system cursor stays. */
-.cursor { position: fixed; left: 0; top: 0; z-index: 90; opacity: 0; transition: opacity .35s var(--out), background-color .3s, box-shadow .3s; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--pink); pointer-events: none; display: grid; place-items: center; transform: scale(.13); }
-.cursor.is-on { opacity: 1; }
+.cursor { position: fixed; left: 0; top: 0; z-index: 90; transition: background-color .3s, box-shadow .3s; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--pink); pointer-events: none; display: grid; place-items: center; transform: scale(.13); }
 .cursor span { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bg); white-space: nowrap; }
 .cursor:not(.is-label) span { visibility: hidden; }
 .cursor.is-hidden { visibility: hidden; }

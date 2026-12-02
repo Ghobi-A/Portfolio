@@ -45,8 +45,9 @@ export default function Cursor() {
   return (
     <motion.div className={`cursor${label ? " is-label" : ""}${hover ? " is-chart" : ""}${shown && (label || hover) ? " is-on" : ""}`} aria-hidden="true"
       style={{ x: sx, y: sy }}
-      animate={{ scale }}
-      transition={{ type: "spring", stiffness: 420, damping: 30 }}>
+      initial={{ opacity: 0, scale }}
+      animate={{ scale, opacity: shown && (label || hover) ? 1 : 0 }}
+      transition={{ type: "spring", stiffness: 420, damping: 30, opacity: { duration: 0.35, ease: [0.23, 1, 0.32, 1] } }}>
       <motion.span animate={{ scale: label ? 1 : 0.4, opacity: label ? 1 : 0 }}>{label}</motion.span>
     </motion.div>
   );
