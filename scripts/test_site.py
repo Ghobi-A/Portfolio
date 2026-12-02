@@ -194,8 +194,8 @@ class PortfolioTests(unittest.TestCase):
             self.assertIn(case, self.ids)
 
     def test_no_js_disclosures_and_semantic_visuals(self):
-        self.assertEqual(len(self.page.elements('details')), 8)
-        self.assertEqual(len(self.page.elements('summary')), 8)
+        self.assertEqual(len(self.page.elements('details')), 9)  # includes Touchline (GA-TD-10)
+        self.assertEqual(len(self.page.elements('summary')), 9)
         self.assertNotIn('onclick=', self.html)
         for svg in self.page.elements('svg'):
             self.assertTrue(svg.get('aria-hidden') == 'true' or svg.get('aria-labelledby'))

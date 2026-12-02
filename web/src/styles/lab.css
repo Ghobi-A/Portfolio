@@ -857,3 +857,5 @@ html[data-reduced]::view-transition-old(root), html[data-reduced]::view-transiti
 .motion-debug div { display: grid; grid-template-columns: 11em 1fr; gap: 8px; }
 .motion-debug dt { color: var(--muted); }
 .motion-debug dd { margin: 0; overflow-wrap: anywhere; }
+.td-findings { margin: 14px 0 18px; padding-left: 18px; max-width: 60ch; color: #cfcdc8; font-size: 16px; line-height: 1.6; }
+.td-findings li { margin-bottom: 6px; }
