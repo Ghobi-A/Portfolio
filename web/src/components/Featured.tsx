@@ -13,6 +13,7 @@ const PROJECTS = [
   { id: "cd", href: "#file-cd", code: "CD—03", title: "Crestbound Duelists", kind: "Simulation" },
   { id: "ca", href: "#file-ca", code: "CA—06", title: "Creative Audio Lab", kind: "Experiment" },
   { id: "td", href: "#file-td", code: "TD—10", title: "Touchline Dynamics", kind: "Sports analytics" },
+  { id: "as", href: "#file-as", code: "AS—11", title: "Adaptive Signal", kind: "Quant ML" },
 ] as const;
 type Id = (typeof PROJECTS)[number]["id"];
 
@@ -106,6 +107,15 @@ const PANELS: Record<Id, ReactNode> = {
       <Bars rows={[["Points a match", "2.29", "76.3%"], ["Expected from chances", "≈1.5", "50%", true]]} />
       <Pair><span>Chances conceded <b>1.32</b> → <b>1.15</b></span><span><b>500</b> matches</span></Pair>
       <Note>Descriptive: the synthetic-control gate failed, so no causal claim · data to 28 Nov 2026</Note>
+    </>
+  ),
+  as: (
+    <>
+      <Kicker>AS—11 / Does faster updating help?</Kicker>
+      <Figure value="3 / 3" note="development folds where incremental updating trailed periodic refitting" />
+      <Bars rows={[["Periodic R² below zero, 2025 H2", "−0.0019", "63%"], ["Incremental R² below zero, 2025 H2", "−0.0029", "100%", true]]} />
+      <Pair><span><b>979,798</b> forecasts</span><span><b>48</b> tickers</span></Pair>
+      <Note>Significant in one fold · a zero-return forecast beat every model · holdout locked</Note>
     </>
   ),
   ca: (
