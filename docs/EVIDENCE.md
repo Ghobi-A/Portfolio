@@ -1,5 +1,9 @@
 # Project evidence ledger
 
+## Differential privacy working paper — 4 December 2026
+
+The dedicated case study uses the insurance evidence at [dp-insurance dd3817aa](https://github.com/Ghobi-A/dp-insurance/tree/dd3817aa30d190fd11cdd6aab8905213fb2761eb). The case study links to the independent working paper and distinguishes the five-seed predictions from the target-level membership results. Its four figures use aggregate data. The paper PDF and figure files match the research repository release files byte for byte. The older ACS census configuration-selection work is a separate study.
+
 ## Touchline Dynamics check — 2 December 2026
 
 The owner-authored Touchline section was checked against `football-managerial-dynamics` at `c791a65` (README and `docs/FINDINGS.md`). These match the source: 2.29 points a match, +12.7 points over shot-level expected, about +0.7 goals a match, chances conceded 1.32 → 1.15, +1.05 SD (p = 0.002), 1.45× central-box danger, 500 matches, and "no model beats the bookmaker". The featured-index preview uses only these figures, plus the page's own "about 1.5" expected points a match. The other repositories were rechecked and are unchanged since 1 December.

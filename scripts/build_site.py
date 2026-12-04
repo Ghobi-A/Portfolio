@@ -142,7 +142,7 @@ def polish_html(source: str) -> str:
 </script>
 """
     projects = [
-        ('GA-DP-05', 'Privacy–Utility and Fairness Audit'),
+        ('GA-DP-05', 'Auditing Differential Privacy'),
         ('GA-EA-09', 'EdgeAuth — Biometric Verification'),
         ('GA-KH-01', 'Behavioural Demand Intelligence'),
         ('GA-RA-07', 'UK Asia Grill — Restaurant Revenue & Operations Analytics'),
@@ -348,6 +348,7 @@ def main() -> None:
     <priority>1.0</priority>
   </url>
 <url><loc>{SITE_URL}projects/restaurant-analytics/index.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>{SITE_URL}projects/differential-privacy/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
 """,
         encoding="utf-8",
