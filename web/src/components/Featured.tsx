@@ -5,7 +5,7 @@ import { useHydrated, useReduced } from "../lib/hooks";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 const PROJECTS = [
-  { id: "dp", href: "#file-dp", code: "DP—05", title: "Privacy–Utility Audit", kind: "Research" },
+  { id: "dp", href: "#file-dp", code: "DP—05", title: "Auditing Differential Privacy", kind: "Research" },
   { id: "ea", href: "#file-edgeauth", code: "EA—09", title: "EdgeAuth Verification", kind: "Computer vision" },
   { id: "kh", href: "#file-kh4", code: "KH—01", title: "Demand Intelligence", kind: "NLP" },
   { id: "ra", href: "#GA-RA-07", code: "RA—07", title: "Restaurant Operations", kind: "SQL & BI" },

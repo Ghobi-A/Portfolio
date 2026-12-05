@@ -52,6 +52,20 @@ class PortfolioTests(unittest.TestCase):
         cls.text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', cls.html))
         cls.ids = [attrs['id'] for _, attrs in cls.page.tags if 'id' in attrs]
 
+    def test_differential_privacy_case_study_and_paper(self):
+        folder = OUT / 'projects/differential-privacy'
+        page = Page((folder / 'index.html').read_text(encoding='utf-8'))
+        self.assertEqual(page.nesting_errors, [])
+        self.assertEqual(len(page.elements('h1')), 1)
+        self.assertEqual(len(page.elements('figure')), 4)
+        self.assertIn('projects/differential-privacy/index.html',
+                      [link.get('href') for link in self.page.elements('a')])
+        self.assertIn('working_paper.pdf', [link.get('href') for link in page.elements('a')])
+        self.assertTrue((folder / 'working_paper.pdf').read_bytes().startswith(b'%PDF'))
+        for image in page.elements('img'):
+            self.assertTrue(image.get('alt'))
+            self.assertTrue((folder / image['src']).is_file())
+
     def test_restaurant_case_study_assets_and_privacy(self):
         folder = OUT / 'projects/restaurant-analytics'
         html = (folder / 'index.html').read_text(encoding='utf-8')
@@ -253,7 +267,7 @@ class PortfolioTests(unittest.TestCase):
     def test_content_guardrails_and_motion_fallback(self):
         self.assertNotIn('Blackhorse', self.html)
         self.assertNotIn('crestbound-duelists.streamlit.app', self.html)
-        for text in ('single-runner measurements', 'Implemented / demo-only forecasts', 'synthetic bootstrap', 'not membership-inference'):
+        for text in ('single-runner measurements', 'Implemented / demo-only forecasts', 'synthetic bootstrap', 'The membership-inference study has its own models'):
             self.assertIn(text, self.text)
         css = self.css
         # Reduced motion follows the system setting unless the visitor chose otherwise
