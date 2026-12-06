@@ -1,5 +1,9 @@
 # Project evidence ledger
 
+## Adaptive Signal check — 4 December 2026
+
+The Adaptive Signal section and featured preview were checked against `Ghobi-A/adaptive-signal` main at `76411f5` (`docs/hf_development_results.md`, `docs/hf_model_ageing_results.md`). They match the source: 48 tickers, 311 sessions, 979,798 scored rows (primary panel), incremental trailing periodic in all three folds, 2025 H2 ΔR² −0.00107 [−0.00207, −0.00024], 2025 H2 periodic R² −0.00186 and incremental R² −0.00293, negative R² for every policy in every fold, and an oldest-minus-youngest ageing interval that includes zero. Preview bar widths are relative magnitudes only.
+
 ## Touchline Dynamics check — 2 December 2026
 
 The owner-authored Touchline section was checked against `football-managerial-dynamics` at `c791a65` (README and `docs/FINDINGS.md`). These match the source: 2.29 points a match, +12.7 points over shot-level expected, about +0.7 goals a match, chances conceded 1.32 → 1.15, +1.05 SD (p = 0.002), 1.45× central-box danger, 500 matches, and "no model beats the bookmaker". The featured-index preview uses only these figures, plus the page's own "about 1.5" expected points a match. The other repositories were rechecked and are unchanged since 1 December.

@@ -15,6 +15,7 @@ Personal portfolio for an applied data scientist building evaluated machine-lear
 - Creative Audio Lab (in progress)
 - Semantic Drift — language-transmission research protocol (pre-data)
 - Touchline Dynamics — managerial-change research (results withheld pending data permission)
+- Adaptive Signal — online adaptation under market drift (development results; holdout locked)
 
 ## Build and deployment
 
