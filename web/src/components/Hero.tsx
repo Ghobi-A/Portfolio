@@ -186,7 +186,7 @@ export default function Hero() {
               <h2 id="lab-applications-title">Which fan comments deserve a human reviewer first?</h2>
               <div className="lab-choice queue-controls" role="group" aria-label="Review order" hidden={!hydrated}>
                 {(["random", "ranked"] as const).map((item, index) => (
-                  <button key={item} type="button" aria-pressed={order === item} onClick={() => selectOrder(index)} onKeyDown={arrowKeys(2, order === "random" ? 0 : 1, selectOrder)}>{item === "random" ? "Random order" : "Model ranking"}</button>
+                  <button key={item} type="button" aria-pressed={order === item} onClick={() => selectOrder(index)} onKeyDown={arrowKeys(2, order === "random" ? 0 : 1, selectOrder)}>{item === "random" ? "Random order" : "Rule ranking"}</button>
                 ))}
               </div>
               <div className="queue" aria-hidden="true">
@@ -198,10 +198,10 @@ export default function Hero() {
               </div>
               <p className="queue-readout" role="status" aria-live="polite" aria-atomic="true"><strong>{QUEUE_COPY[order][0]}</strong> <span>{QUEUE_COPY[order][1]}</span></p>
               <dl className="panel-metrics">
-                <div><dt>Actionable PR-AUC</dt><dd>0.65 <small>prevalence 0.30</small></dd></div>
-                <div><dt>Lift at top 10%</dt><dd>2.5× <small>interval 2.1–3.3</small></dd></div>
+                <div><dt>Rules · avg precision</dt><dd>0.634 <small>linked groups</small></dd></div>
+                <div><dt>Word+char SVM</dt><dd>0.598 <small>paired CI spans zero</small></dd></div>
               </dl>
-              <p className="panel-note">Expected counts: prevalence × Lift@10%. Out-of-fold development evaluation on 200 labels from one annotator.</p>
+              <p className="panel-note">Expected counts: precision@20 under near-duplicate-linked evaluation (rules 0.75, SVM 0.72). The labelled sample was stratified on rule predictions, which favours rules. 200 labels, one annotator.</p>
               <a className="panel-link" href="#file-kh4">NLP evaluation <span aria-hidden="true">→</span></a>
             </motion.div>
           </section>

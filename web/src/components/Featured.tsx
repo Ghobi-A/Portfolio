@@ -7,7 +7,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 const PROJECTS = [
   { id: "dp", href: "#file-dp", code: "DP—05", title: "Privacy–Utility Audit", kind: "Research" },
   { id: "ea", href: "#file-edgeauth", code: "EA—09", title: "EdgeAuth Verification", kind: "Computer vision" },
-  { id: "kh", href: "#file-kh4", code: "KH—01", title: "Demand Intelligence", kind: "NLP" },
+  { id: "kh", href: "#file-kh4", code: "KH—01", title: "Beyond Search Volume", kind: "NLP" },
   { id: "ra", href: "#GA-RA-07", code: "RA—07", title: "Restaurant Operations", kind: "SQL & BI" },
   { id: "di", href: "#file-di", code: "DI—02", title: "Image ML Pipeline", kind: "Data engineering" },
   { id: "cd", href: "#file-cd", code: "CD—03", title: "Crestbound Duelists", kind: "Simulation" },
@@ -62,13 +62,11 @@ const PANELS: Record<Id, ReactNode> = {
   ),
   kh: (
     <>
-      <Kicker>KH—01 / Review ranking</Kicker>
-      <Figure value="2.5×" note="lift in the top 10% of a ranked review queue" />
-      <Bars rows={[["Actionable PR-AUC", "0.65", "65%"], ["Positive prevalence", "0.30", "30%", true]]} />
-      <motion.div className="pv-queue" variants={{ shown: { transition: { staggerChildren: 0.025 } } }}>
-        {[1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1].map((on, index) => <motion.i key={index} className={on ? "on" : undefined} variants={pop} />)}
-      </motion.div>
-      <Note>Out-of-fold development evaluation · 200 labels · one annotator</Note>
+      <Kicker>KH—01 / Same attention, different content</Kicker>
+      <Figure value="~2×" note="actionable comment rate, June vs D23 trailers, at similar search uplift" />
+      <Bars rows={[["June · actionable", "7.2–7.7%", "77%"], ["D23 · actionable", "2.9–4.6%", "46%", true]]} />
+      <Pair><span>Search excess <b>214</b> vs <b>209</b></span><span>per-video ranges</span></Pair>
+      <Note>Two events · five selected videos · rule-derived labels, precision unvalidated</Note>
     </>
   ),
   ra: (

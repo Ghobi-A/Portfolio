@@ -1,6 +1,6 @@
 # Ghobikan Aravindan — Data Science Portfolio
 
-Personal portfolio for an applied data scientist building evaluated machine-learning systems, behavioural demand intelligence, privacy audits and deployed data products.
+Personal portfolio for an applied data scientist building evaluated machine-learning systems, community-signal evaluation, privacy audits and deployed data products.
 
 **Live site:** https://ghobi-a.github.io/Portfolio/
 
