@@ -3,7 +3,7 @@ import Roll from "./Roll";
 export const RAIL = [
   ["#file-dp", "DP—05", "Privacy audit"],
   ["#file-edgeauth", "EA—09", "EdgeAuth"],
-  ["#file-kh4", "KH—01", "Demand intelligence"],
+  ["#file-kh4", "KH—01", "Community signals"],
   ["#GA-RA-07", "RA—07", "Restaurant operations"],
   ["#file-di", "DI—02", "Image ML"],
   ["#file-cd", "CD—03", "Crestbound"],

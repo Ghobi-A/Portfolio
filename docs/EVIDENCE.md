@@ -143,3 +143,12 @@ The added training comparison uses a zero-based shared bar scale: 8.68 s JPEG an
 ## Links
 
 Corrected the old Crestbound dashboard URL to `https://crestbound-balance-lab.streamlit.app/`, as documented by the repository. Creative Audio Lab now links to the existing Midi repository instead of claiming a repository is forthcoming. CV asset is unchanged and uses relative `/Portfolio/`-safe paths. External HTTP checks are separate from application acceptance tests; sleeping Streamlit apps or provider access restrictions must be reported as unverified, not treated as proof that an application is broken.
+
+## 7 December 2026 refresh: KH4
+
+KH4 now points to `Ghobi-A/kh4-demand-intel` (the `Demand-Intelligence` name was retired). Values re-read from that repository's `main`:
+
+- Headline changed from a preliminary SVM ranking result to evaluation instability: average precision 0.653 (SVM) / 0.616 (rules) on original groups; 0.598 / 0.634 on near-duplicate-linked groups; paired SVM-minus-rules 95% interval −0.157 to +0.088 (`reports/ml/leakage_sensitivity/`).
+- Review-queue counts use linked-group precision@20: rules 0.75, word+char SVM 0.72. The labelled sample was stratified on rule predictions.
+- Event study (`docs/EVENT_STUDY_MEMO.md`): first-7-day actionable rate 7.2–7.7% (June, two videos) vs 2.9–4.6% (D23, three videos); mean VADER 0.114–0.142 vs 0.178–0.247; Google Trends 28-day excess 214 vs 209, peaks 100 vs 62. Rule-derived labels with unvalidated precision.
+- Corpus: 22,159 deduplicated comments. Forecasting gate reported as blocked. Hosted dashboard confirmed publicly accessible on 7 December 2026 and linked from the site.

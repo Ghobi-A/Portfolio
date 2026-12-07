@@ -120,7 +120,7 @@ class PortfolioTests(unittest.TestCase):
     def test_lab_bench_uses_measured_values(self):
         lab = self.html.split('data-lab=', 1)[1].split('<nav class="collection-index"', 1)[0]
         text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', lab))
-        for value in ('.933', '.909–.957', 'ε 2', 'ε 6', '1,338', '0.65', '0.30', '2.5×', '2.1–3.3', 'Expected counts', 'not a transaction-volume claim'):
+        for value in ('.933', '.909–.957', 'ε 2', 'ε 6', '1,338', '0.634', '0.598', 'Expected counts', 'not a transaction-volume claim'):
             self.assertIn(value, text)
         for tab in ('tab-research', 'tab-applications', 'tab-systems'):
             self.assertIn(tab, self.ids)
@@ -131,8 +131,8 @@ class PortfolioTests(unittest.TestCase):
     def test_nlp_metrics_keep_development_limits(self):
         kh = self.html.split('id="file-kh4"', 1)[1].split('id="GA-RA-07"', 1)[0]
         text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', kh))
-        for value in ('0.65', '0.55–0.77', '0.30', '2.5', '2.1–3.3',
-                      '197/200', 'One annotator', 'Not a final test set', 'five-fold'):
+        for value in ('0.653', '0.598', '0.634', '−0.157 to +0.088', '23 → 22',
+                      '197/200', 'One annotator', 'rules whose precision', 'Five-fold', 'Untested'):
             self.assertIn(value, text)
 
     def test_pbix_provenance_not_promoted(self):
@@ -160,7 +160,7 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(self.page.stack, [])
 
     def test_evidence_pass(self):
-        for text in ('8.68 s', '8.54 s', '304-row extract', 'not volume-representative', 'RDP accounting', 'MIDI stems'):
+        for text in ('8.68 s', '8.54 s', 'weekly volume reflects collection choices', 'Forecasting gate', 'RDP accounting', 'MIDI stems'):
             self.assertIn(text, self.text)
         self.assertGreaterEqual(len(self.page.elements('figure')), 7)
 
@@ -253,7 +253,7 @@ class PortfolioTests(unittest.TestCase):
     def test_content_guardrails_and_motion_fallback(self):
         self.assertNotIn('Blackhorse', self.html)
         self.assertNotIn('crestbound-duelists.streamlit.app', self.html)
-        for text in ('single-runner measurements', 'Implemented / demo-only forecasts', 'synthetic bootstrap', 'not membership-inference'):
+        for text in ('single-runner measurements', 'Descriptive evidence · hypotheses untested', 'synthetic bootstrap', 'not membership-inference'):
             self.assertIn(text, self.text)
         css = self.css
         # Reduced motion follows the system setting unless the visitor chose otherwise
