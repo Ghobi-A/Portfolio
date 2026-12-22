@@ -87,8 +87,11 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(json.loads(bundled.split(' = ', 1)[1].rstrip(';\n')), data)
         for denied in ('customer_name', 'customer_phone', 'customer_address', 'order_id', 'stripe_payment_id'):
             self.assertNotIn(denied, json.dumps(data))
-        self.assertLess(self.html.index('id="file-dp"'), self.html.index('id="file-kh4"'))
-        self.assertLess(self.html.index('id="file-kh4"'), self.html.index('id="GA-RA-07"'))
+        # Four lead projects, in order, then everything else.
+        order = [self.html.index(f'id="{anchor}"') for anchor in (
+            'file-rec', 'file-dp', 'GA-RA-07', 'file-edgeauth', 'other-work', 'file-kh4', 'file-di', 'file-cd')]
+        self.assertEqual(order, sorted(order))
+        self.assertEqual(self.html.count('<dl class="glance">'), 4)
         active = (folder / 'index.html').read_text(encoding='utf-8')
         self.assertIn('observed-data.js', active)
         self.assertNotIn('demo-data.js', active)
@@ -129,7 +132,7 @@ class PortfolioTests(unittest.TestCase):
             self.assertIn(value, bench)
 
     def test_nlp_metrics_keep_development_limits(self):
-        kh = self.html.split('id="file-kh4"', 1)[1].split('id="GA-RA-07"', 1)[0]
+        kh = self.html.split('id="file-kh4"', 1)[1].split('id="file-di"', 1)[0]
         text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', kh))
         for value in ('0.653', '0.598', '0.634', '−0.157 to +0.088', '23 → 22',
                       '197/200', 'One annotator', 'rules whose precision', 'Five-fold', 'Untested'):
@@ -190,12 +193,12 @@ class PortfolioTests(unittest.TestCase):
             for attr in ('aria-controls', 'aria-labelledby', 'aria-describedby'):
                 for reference in attrs.get(attr, '').split():
                     self.assertIn(reference, self.ids)
-        for case in ('GA-EA-09', 'GA-RA-07', 'GA-KH-01', 'GA-DI-02', 'GA-CD-03', 'GA-UA-04', 'GA-DP-05', 'GA-CA-06'):
+        for case in ('GA-RC-11', 'GA-EA-09', 'GA-RA-07', 'GA-KH-01', 'GA-DI-02', 'GA-CD-03', 'GA-UA-04', 'GA-DP-05', 'GA-CA-06'):
             self.assertIn(case, self.ids)
 
     def test_no_js_disclosures_and_semantic_visuals(self):
-        self.assertEqual(len(self.page.elements('details')), 9)  # includes Touchline (GA-TD-10)
-        self.assertEqual(len(self.page.elements('summary')), 9)
+        self.assertEqual(len(self.page.elements('details')), 10)  # includes Touchline (GA-TD-10)
+        self.assertEqual(len(self.page.elements('summary')), 10)
         self.assertNotIn('onclick=', self.html)
         for svg in self.page.elements('svg'):
             self.assertTrue(svg.get('aria-hidden') == 'true' or svg.get('aria-labelledby'))
@@ -231,6 +234,17 @@ class PortfolioTests(unittest.TestCase):
             if attrs.get('href', '').startswith('http'):
                 self.assertEqual(attrs.get('target'), '_blank')
                 self.assertTrue({'noopener', 'noreferrer'} <= set(attrs.get('rel', '').split()))
+
+    def test_recommender_evidence_and_limits(self):
+        section = self.html.split('id="file-rec"', 1)[1].split('id="file-dp"', 1)[0]
+        text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', section))
+        for claim in ('7% to 24% NDCG@10', '−21%', '4.83M', 'No sales or retention effect has been measured'):
+            self.assertIn(claim, text)
+        self.assertNotIn('55%', text)  # the baseline behind that figure changes by quarter
+
+    def test_touchline_states_one_permission_position(self):
+        self.assertIn('without written permission', self.text)
+        self.assertNotIn('withheld', self.text)
 
     def test_edgeauth_evidence(self):
         self.assertIn('file-edgeauth', self.ids)

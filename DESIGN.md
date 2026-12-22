@@ -302,9 +302,7 @@ The homepage moved to React so the owner can build with Motion, React Bits and R
 
 ### Kinetic text, pinned statement and image distortion — 25 November 2026
 
-- **Rotating thesis** (React Bits `RotatingText`):
-  - The thesis plays "models you can audit", "evidence you can inspect" and "products people use" once, then stops on the canonical "systems you can interrogate."
-  - The prerendered page and reduced motion show only the canonical line. It never loops, so no motion runs past about 8 seconds.
+- **Hero line.** Plain text since 22 December 2026: "I build models and check whether they beat a simple baseline." The rotating version was removed so the page says one clear thing.
 - **Variable-weight type** (React Bits `VariableProximity`):
   - On "Work" and "Let's talk.", letters follow the cursor along Inter Tight's weight axis: "Work" thins and turns fuchsia, "talk." thickens.
   - A slow idle wave runs when the pointer is away.

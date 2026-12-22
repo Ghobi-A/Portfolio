@@ -1,5 +1,14 @@
 # Project evidence ledger
 
+## Recommender added and lead projects reordered — 22 December 2026
+
+- **Steam recommender** (new, GA-RC-11). The quarterly changes were recomputed from `reports/recsys/study/rolling_test_results.csv` in `Demand-Intelligence`. The page compares the blend with a fixed 50/50 blend and with recent popularity. It leaves out the repository's +27% to +55% range, because the baseline behind it changes between quarters.
+- **Privacy audit.** The headline figures (0.933, 0.944, 0.945) and the membership-attack summary were regenerated from committed outputs with `make_figures.py`.
+- **Restaurant.** The mean (527.6 minutes), median (5.1 minutes) and 98% share come from `observed-aggregates.json` in this repository.
+- **Image ML.** The 2.28× figure compares parallel Spark with one Python process, so the labels now say that. A process-pool comparison has been built but not measured.
+- **Touchline.** The section said results were published and also withheld. It now matches the project's decision log: aggregates are published, raw data stay private, and there is no written permission from FotMob. All 76 tests passed on 22 December.
+- **CV.** The published PDF was not changed.
+
 ## Touchline Dynamics check — 2 December 2026
 
 The owner-authored Touchline section was checked against `football-managerial-dynamics` at `c791a65` (README and `docs/FINDINGS.md`). These match the source: 2.29 points a match, +12.7 points over shot-level expected, about +0.7 goals a match, chances conceded 1.32 → 1.15, +1.05 SD (p = 0.002), 1.45× central-box danger, 500 matches, and "no model beats the bookmaker". The featured-index preview uses only these figures, plus the page's own "about 1.5" expected points a match. The other repositories were rechecked and are unchanged since 1 December.

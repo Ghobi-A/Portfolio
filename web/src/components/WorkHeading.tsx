@@ -15,7 +15,7 @@ export default function WorkHeading() {
       <div className="work-intro">
         <SpecLine a="Claim" b="Evidence" />
         <p className="verbs"><em>Measure</em> <em>Caveat</em> <em>Link</em></p>
-        <p>Six projects, each with its evidence open. Every figure links to the repository it came from, and limits sit beside results, not in the footnotes.</p>
+        <p>Four main projects, then other work. Each main project gives the decision, the comparison, the result and the limit.</p>
       </div>
     </div>
   );
