@@ -564,7 +564,6 @@ html[data-reduced] *, html[data-reduced] *::before, html[data-reduced] *::after 
 /* No GPU (hardware acceleration off or software WebGL): motion stays, but the
    effects that software rendering cannot keep up with are removed. */
 html[data-lite] .header, html[data-lite] .collection-index { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10, 10, 11, .96); }
-html[data-lite] .text-rotate-element { filter: none !important; }
 
 /* ===================================================== kinetic layer ==== */
 /* Marquee: two rows of real methods and verbs. JS drives speed and direction
@@ -678,7 +677,6 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 .cursor { opacity: 1; }
 
 /* ---- Kinetic text, pinned statement, image distortion (React Bits / R3F) ---- */
-.stage-thesis .text-rotate, .thesis-rotate { display: inline-flex; color: var(--pink); font-style: italic; font-weight: 500; }
 .giant .variable-proximity, .contact h2 .variable-proximity { font: inherit; }
 .contact h2 { overflow: hidden; padding-bottom: .06em; }
 
@@ -905,3 +903,15 @@ html[data-reduced]::view-transition-old(root), html[data-reduced]::view-transiti
 .partition-chart .lab-line { stroke-width: 2; }
 .partition-chart .lab-cursor-line { stroke-width: 1; }
 svg.is-modelled .privacy-fit { opacity: .25; transition: opacity .3s var(--out); }
+
+/* Lead projects: decision, comparison, result, limit. */
+.glance { display: grid; gap: 12px; margin: 22px 0; }
+.glance > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.glance dt { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.glance dd { margin: 0; font-size: 16px; line-height: 1.5; }
+#file-rec .data-table th[scope="row"] { white-space: nowrap; }
+.other-work { padding: 72px 0 8px; border-top: 1px solid var(--line); }
+.other-work h3 { margin: 0 0 8px; font-size: clamp(32px, 4vw, 56px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+.other-work p { margin: 0; color: var(--muted); }
+.stage-thesis em { color: var(--pink); font-weight: 500; }
+@media (max-width: 480px) { .glance > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }

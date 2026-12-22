@@ -5,14 +5,15 @@ import { useHydrated, useReduced } from "../lib/hooks";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 const PROJECTS = [
+  { id: "rc", href: "#file-rec", code: "RC—11", title: "Steam Recommender", kind: "Recommender systems" },
   { id: "dp", href: "#file-dp", code: "DP—05", title: "Privacy–Utility Audit", kind: "Research" },
+  { id: "ra", href: "#GA-RA-07", code: "RA—07", title: "Restaurant Operations", kind: "SQL & BI" },
   { id: "ea", href: "#file-edgeauth", code: "EA—09", title: "EdgeAuth Verification", kind: "Computer vision" },
   { id: "kh", href: "#file-kh4", code: "KH—01", title: "Beyond Search Volume", kind: "NLP" },
-  { id: "ra", href: "#GA-RA-07", code: "RA—07", title: "Restaurant Operations", kind: "SQL & BI" },
   { id: "di", href: "#file-di", code: "DI—02", title: "Image ML Pipeline", kind: "Data engineering" },
+  { id: "td", href: "#file-td", code: "TD—10", title: "Touchline Dynamics", kind: "Sports analytics" },
   { id: "cd", href: "#file-cd", code: "CD—03", title: "Crestbound Duelists", kind: "Simulation" },
   { id: "ca", href: "#file-ca", code: "CA—06", title: "Creative Audio Lab", kind: "Experiment" },
-  { id: "td", href: "#file-td", code: "TD—10", title: "Touchline Dynamics", kind: "Sports analytics" },
 ] as const;
 type Id = (typeof PROJECTS)[number]["id"];
 
@@ -37,6 +38,15 @@ const Pair = ({ children }: { children: ReactNode }) => <motion.p className="pv-
 
 /** Real figures per project, the same values as the case studies below. */
 const PANELS: Record<Id, ReactNode> = {
+  rc: (
+    <>
+      <Kicker>RC—11 / What to show next</Kicker>
+      <Figure value="5 / 5" note="test quarters where the learned blend beat a fixed 50/50 blend, by 7% to 24% NDCG@10" />
+      <Bars rows={[["Q1 2017 · largest gain", "+24%", "96%"], ["Q3 2017 · smallest gain", "+7%", "28%"]]} />
+      <Pair><span><b>4.83M</b> public reviews</span><span><b>15k</b> games</span></Pair>
+      <Note>Axis 0–25% · offline results on reviews, not sales</Note>
+    </>
+  ),
   dp: (
     <>
       <Kicker>DP—05 / Privacy vs utility</Kicker>
@@ -127,7 +137,7 @@ const PANELS: Record<Id, ReactNode> = {
 export default function Featured() {
   const hydrated = useHydrated();
   const reduced = useReduced();
-  const [current, setCurrent] = useState<Id>("dp");
+  const [current, setCurrent] = useState<Id>("rc");
   const touched = useRef(false);
   const index = PROJECTS.findIndex((project) => project.id === current);
 
