@@ -17,7 +17,7 @@ Other work:
 - Distributed Image ML Pipeline
 - Crestbound Duelists — RPG Balance Lab
 - Creative Audio Lab (in progress)
-- Semantic Drift — language-transmission research protocol (pre-data)
+- Semantic Drift — [LLM judge evaluation](https://github.com/Ghobi-A/Semantic-Drift/blob/main/docs/connotation-results.md) across 24 diagnostic cases. Neither judge passed every check.
 - Touchline Dynamics — managerial-change research (aggregate results published; raw data private, no written permission from the provider)
 
 ## Build and deployment
@@ -88,4 +88,4 @@ Then open `http://localhost:8000`. For development with live reload, run `npm ru
 
 The interactive editorial refinement adapts [PR #5](https://github.com/Ghobi-A/Portfolio/pull/5): pipeline/method inspectors read authored descriptions, and the four-setting partition explorer reads the existing source table. Sticky navigation and a frame-batched reading rule provide orientation. Exact values never count up; the static figures and native case studies remain usable without scripts. See [the implementation and measurement report](docs/INTERACTIVE-EDITORIAL.md).
 
-The gallery/proof layout leads with the privacy audit, preserving the complete case studies and their existing deep links. Navy type, pink uncertainty plots and a yellow selected point sit on an ivory reading surface. The three measured privacy settings can be selected by pointer, touch or keyboard; the curve is a monotone guide between the observations. A full 0–1 AUC axis and static exact-value fallback are available. Decorative print artwork has no visible source-document claim. Crestbound uses the user-supplied Hollow Court image. Native motion draws the curve, acknowledges point selection and traces system stages; reduced-motion users retain the complete static content. Semantic Drift follows Audio Lab with its pre-data status explicit. See `DESIGN.md` for the finished design tokens and component conventions.
+The gallery/proof layout leads with the privacy audit, preserving the complete case studies and their existing deep links. Navy type, pink uncertainty plots and a yellow selected point sit on an ivory reading surface. The three measured privacy settings can be selected by pointer, touch or keyboard; the curve is a monotone guide between the observations. A full 0–1 AUC axis and static exact-value fallback are available. Decorative print artwork has no visible source-document claim. Crestbound uses the user-supplied Hollow Court image. Native motion draws the curve, acknowledges point selection and traces system stages; reduced-motion users retain the complete static content. Semantic Drift follows Audio Lab with separate sections for the offline pilot and proposed human study. See `DESIGN.md` for the finished design tokens and component conventions.
