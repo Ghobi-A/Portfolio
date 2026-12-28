@@ -8,17 +8,18 @@ Personal portfolio for an applied data scientist building evaluated machine-lear
 
 - Steam Game Recommender (offline benchmark, five test quarters)
 - Privacy–Utility and Fairness Audit
-- Restaurant Ordering & Kitchen Operations Platform
-- EdgeAuth — Biometric Verification (audited study; Pi benchmark pending)
+- Touchline Dynamics — managerial-change research (aggregate results published; raw data private, no written permission from the provider)
 
 Other work:
+
+- Restaurant Ordering & Kitchen Operations Platform
+- EdgeAuth — Biometric Verification (audited study; Pi benchmark pending)
 
 - Behavioural Demand Intelligence
 - Distributed Image ML Pipeline
 - Crestbound Duelists — RPG Balance Lab
 - Creative Audio Lab (in progress)
 - Semantic Drift — [LLM judge evaluation](https://github.com/Ghobi-A/Semantic-Drift/blob/main/docs/connotation-results.md) across 24 diagnostic cases. Neither judge passed every check.
-- Touchline Dynamics — managerial-change research (aggregate results published; raw data private, no written permission from the provider)
 
 ## Build and deployment
 
