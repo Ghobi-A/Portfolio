@@ -5,15 +5,16 @@ import { useHydrated, useReduced } from "../lib/hooks";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 const PROJECTS = [
+  { id: "rc", href: "#file-rec", code: "RC—11", title: "Steam Recommender", kind: "Recommender systems" },
   { id: "dp", href: "#file-dp", code: "DP—05", title: "Privacy–Utility Audit", kind: "Research" },
-  { id: "ea", href: "#file-edgeauth", code: "EA—09", title: "EdgeAuth Verification", kind: "Computer vision" },
-  { id: "kh", href: "#file-kh4", code: "KH—01", title: "Demand Intelligence", kind: "NLP" },
+  { id: "td", href: "#file-td", code: "TD—10", title: "Touchline Dynamics", kind: "Sports analytics" },
   { id: "ra", href: "#GA-RA-07", code: "RA—07", title: "Restaurant Operations", kind: "SQL & BI" },
+  { id: "ea", href: "#file-edgeauth", code: "EA—09", title: "EdgeAuth Verification", kind: "Computer vision" },
+  { id: "kh", href: "#file-kh4", code: "KH—01", title: "Beyond Search Volume", kind: "NLP" },
   { id: "di", href: "#file-di", code: "DI—02", title: "Image ML Pipeline", kind: "Data engineering" },
   { id: "cd", href: "#file-cd", code: "CD—03", title: "Crestbound Duelists", kind: "Simulation" },
   { id: "ca", href: "#file-ca", code: "CA—06", title: "Creative Audio Lab", kind: "Experiment" },
-  { id: "td", href: "#file-td", code: "TD—10", title: "Touchline Dynamics", kind: "Sports analytics" },
-  { id: "as", href: "#file-as", code: "AS—11", title: "Adaptive Signal", kind: "Quant ML" },
+  { id: "as", href: "#file-as", code: "AS—12", title: "Adaptive Signal", kind: "Quant ML" },
 ] as const;
 type Id = (typeof PROJECTS)[number]["id"];
 
@@ -38,6 +39,15 @@ const Pair = ({ children }: { children: ReactNode }) => <motion.p className="pv-
 
 /** Real figures per project, the same values as the case studies below. */
 const PANELS: Record<Id, ReactNode> = {
+  rc: (
+    <>
+      <Kicker>RC—11 / What to show next</Kicker>
+      <Figure value="5 / 5" note="test quarters where the learned blend beat a fixed 50/50 blend, by 7% to 24% NDCG@10" />
+      <Bars rows={[["Q1 2017 · largest gain", "+24%", "96%"], ["Q3 2017 · smallest gain", "+7%", "28%"]]} />
+      <Pair><span><b>4.83M</b> public reviews</span><span><b>15k</b> games</span></Pair>
+      <Note>Axis 0–25% · offline results on reviews, not sales</Note>
+    </>
+  ),
   dp: (
     <>
       <Kicker>DP—05 / Privacy vs utility</Kicker>
@@ -63,13 +73,11 @@ const PANELS: Record<Id, ReactNode> = {
   ),
   kh: (
     <>
-      <Kicker>KH—01 / Review ranking</Kicker>
-      <Figure value="2.5×" note="lift in the top 10% of a ranked review queue" />
-      <Bars rows={[["Actionable PR-AUC", "0.65", "65%"], ["Positive prevalence", "0.30", "30%", true]]} />
-      <motion.div className="pv-queue" variants={{ shown: { transition: { staggerChildren: 0.025 } } }}>
-        {[1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1].map((on, index) => <motion.i key={index} className={on ? "on" : undefined} variants={pop} />)}
-      </motion.div>
-      <Note>Out-of-fold development evaluation · 200 labels · one annotator</Note>
+      <Kicker>KH—01 / Same attention, different content</Kicker>
+      <Figure value="~2×" note="actionable comment rate, June vs D23 trailers, at similar search uplift" />
+      <Bars rows={[["June · actionable", "7.2–7.7%", "77%"], ["D23 · actionable", "2.9–4.6%", "46%", true]]} />
+      <Pair><span>Search excess <b>214</b> vs <b>209</b></span><span>per-video ranges</span></Pair>
+      <Note>Two events · five selected videos · rule-derived labels, precision unvalidated</Note>
     </>
   ),
   ra: (
@@ -111,7 +119,7 @@ const PANELS: Record<Id, ReactNode> = {
   ),
   as: (
     <>
-      <Kicker>AS—11 / Does faster updating help?</Kicker>
+      <Kicker>AS—12 / Does faster updating help?</Kicker>
       <Figure value="3 / 3" note="development folds where incremental updating trailed periodic refitting" />
       <Bars rows={[["Periodic R² below zero, 2025 H2", "−0.0019", "63%"], ["Incremental R² below zero, 2025 H2", "−0.0029", "100%", true]]} />
       <Pair><span><b>979,798</b> forecasts</span><span><b>48</b> tickers</span></Pair>
@@ -139,7 +147,7 @@ const PANELS: Record<Id, ReactNode> = {
 export default function Featured() {
   const hydrated = useHydrated();
   const reduced = useReduced();
-  const [current, setCurrent] = useState<Id>("dp");
+  const [current, setCurrent] = useState<Id>("rc");
   const touched = useRef(false);
   const index = PROJECTS.findIndex((project) => project.id === current);
 

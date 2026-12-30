@@ -80,7 +80,6 @@ export default function Choreography() {
     if (playIntro && hero) {
       introPlayed = true;
       const names = [...hero.querySelectorAll(".name-line")].map((line) => split(line, "chars"));
-      // The thesis holds React Bits RotatingText, so it moves as one block (never split).
       gsap.timeline({ onComplete: () => { names.forEach(revert); } })
         .from(hero.querySelectorAll(".hero-meta p"), { y: 12, opacity: 0, duration: 0.6, stagger: 0.06, clearProps: "all" }, 0)
         .from(names[0].chars, { yPercent: 105, duration: 1.15, ease: "lab-expo", stagger: 0.035 }, 0.15)
