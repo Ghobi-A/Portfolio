@@ -95,6 +95,11 @@ export default function Hero() {
           <p className="verbs"><em>Collect</em> <em>Evaluate</em> <em>Ship</em></p>
           <p className="stage-thesis">I build models and check whether they beat <em>a simple baseline.</em></p>
           <p className="stage-description">I’m a data scientist in London, working in Python and SQL.</p>
+          <nav className="text-links intro-projects" aria-label="Featured case studies">
+            <a href="#file-rec">Steam Recommender</a>
+            <a href="#file-dp">Privacy–Utility Audit</a>
+            <a href="#file-td">Touchline Dynamics</a>
+          </nav>
           <div className="actions intro-actions">
             {[["#projects", "Explore selected work"], ["assets/Ghobikan-Aravindan-CV.pdf", "Download CV"], [EMAIL, "Let’s talk"]].map(([href, label]) => (
               <Magnet key={href} padding={40} magnetStrength={4} maxOffset={14} wrapperClassName="magnet">

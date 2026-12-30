@@ -262,6 +262,7 @@ html.lenis, html.lenis body { height: auto; }
 .text-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
 .text-links a, .source-link { font-size: 16px; color: var(--ink); }
 .text-links a::before, .source-link::before { content: "+"; color: var(--pink); font-weight: 300; font-size: 1.2em; line-height: 0; }
+.intro-projects { margin-block: 18px 8px; }
 .text-links a:hover, .source-link:hover { color: var(--pink); }
 .source-link { margin: 8px 22px 0 0; }
 svg.github-icon, .github-icon { display: inline-block; width: 19px !important; height: 19px !important; max-width: 19px; flex: none; align-self: center; }
