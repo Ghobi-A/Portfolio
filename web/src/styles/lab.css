@@ -476,6 +476,7 @@ h4.panel-title { color: var(--pink); }
 .semantic-conditions div { padding: 14px; border-radius: 3px; border: 1px solid var(--line-2); }
 .semantic-conditions dt { font-weight: 600; }
 .semantic-conditions dd { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+.semantic-conditions + p { margin-top: 18px; }
 .semantic-chain { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); position: relative; }
 .semantic-chain::before { content: ""; position: absolute; left: 8%; right: 8%; top: 50%; height: 1px; background: var(--line-2); }
 .semantic-chain li { position: relative; justify-self: center; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--pink); color: var(--bg); font-size: 14px; font-weight: 700; }

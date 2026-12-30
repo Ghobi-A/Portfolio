@@ -84,7 +84,7 @@ export default function Hero() {
   return (
     <section ref={surface} className={`hero recruiter-intro${hydrated ? " lab-enhanced" : ""}`} data-lab data-mode={mode} aria-labelledby="identity">
       <div className="hero-meta">
-        {[["Index", "GA—00"], ["Role", "Data scientist"], ["Based", "London, UK"], ["Updated", "22 Dec 2026"]].map(([label, value]) => (
+        {[["Index", "GA—00"], ["Role", "Data scientist"], ["Based", "London, UK"], ["Updated", "30 Dec 2026"]].map(([label, value]) => (
           <p key={label}><span>{label}</span>{value}</p>
         ))}
       </div>

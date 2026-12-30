@@ -20,6 +20,7 @@ Other work:
 - Crestbound Duelists — RPG Balance Lab
 - Creative Audio Lab (in progress)
 - Semantic Drift — [LLM judge evaluation](https://github.com/Ghobi-A/Semantic-Drift/blob/main/docs/connotation-results.md) across 24 diagnostic cases. Neither judge passed every check.
+- Adaptive Signal — online adaptation under market drift (development results; holdout locked)
 
 ## Build and deployment
 

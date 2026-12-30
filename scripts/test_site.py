@@ -193,12 +193,12 @@ class PortfolioTests(unittest.TestCase):
             for attr in ('aria-controls', 'aria-labelledby', 'aria-describedby'):
                 for reference in attrs.get(attr, '').split():
                     self.assertIn(reference, self.ids)
-        for case in ('GA-RC-11', 'GA-EA-09', 'GA-RA-07', 'GA-KH-01', 'GA-DI-02', 'GA-CD-03', 'GA-UA-04', 'GA-DP-05', 'GA-CA-06'):
+        for case in ('GA-RC-11', 'GA-EA-09', 'GA-RA-07', 'GA-KH-01', 'GA-DI-02', 'GA-CD-03', 'GA-UA-04', 'GA-DP-05', 'GA-CA-06', 'GA-AS-12'):
             self.assertIn(case, self.ids)
 
     def test_no_js_disclosures_and_semantic_visuals(self):
-        self.assertEqual(len(self.page.elements('details')), 10)  # includes Touchline (GA-TD-10)
-        self.assertEqual(len(self.page.elements('summary')), 10)
+        self.assertEqual(len(self.page.elements('details')), 11)  # includes Touchline (GA-TD-10) and Adaptive Signal (GA-AS-12)
+        self.assertEqual(len(self.page.elements('summary')), 11)
         self.assertNotIn('onclick=', self.html)
         for svg in self.page.elements('svg'):
             self.assertTrue(svg.get('aria-hidden') == 'true' or svg.get('aria-labelledby'))
