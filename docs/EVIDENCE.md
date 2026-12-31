@@ -1,5 +1,9 @@
 # Project evidence ledger
 
+## Crestbound demo link — 31 December 2026
+
+The Balance Lab's Streamlit address returned a 404, so the homepage now links to `https://ghobi-a.github.io/Crestbound-Duelists/balance-lab/`. That page runs the same `streamlit_app.py` in the visitor's browser. All five tabs were opened on the live page on 31 December.
+
 ## Recommender added and lead projects reordered — 22 December 2026
 
 - **Steam recommender** (new, GA-RC-11). The quarterly changes were recomputed from `reports/recsys/study/rolling_test_results.csv` in `Demand-Intelligence`. The page compares the blend with a fixed 50/50 blend and with recent popularity. It leaves out the repository's +27% to +55% range, because the baseline behind it changes between quarters.
