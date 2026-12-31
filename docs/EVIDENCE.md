@@ -13,6 +13,10 @@ The Balance Lab's Streamlit address returned a 404, so the homepage now links to
 - **Touchline.** The section said results were published and also withheld. It now matches the project's decision log: aggregates are published, raw data stay private, and there is no written permission from FotMob. All 76 tests passed on 22 December.
 - **CV.** The published PDF was not changed.
 
+## Differential privacy working paper — 4 December 2026
+
+The dedicated case study uses the insurance evidence at [dp-insurance dd3817aa](https://github.com/Ghobi-A/dp-insurance/tree/dd3817aa30d190fd11cdd6aab8905213fb2761eb). The case study links to the independent working paper and distinguishes the five-seed predictions from the target-level membership results. Its four figures use aggregate data. The paper PDF and figure files match the research repository release files byte for byte. The older ACS census configuration-selection work is a separate study.
+
 ## Adaptive Signal check — 4 December 2026
 
 The Adaptive Signal section and featured preview were checked against `Ghobi-A/adaptive-signal` main at `76411f5` (`docs/hf_development_results.md`, `docs/hf_model_ageing_results.md`). They match the source: 48 tickers, 311 sessions, 979,798 scored rows (primary panel), incremental trailing periodic in all three folds, 2025 H2 ΔR² −0.00107 [−0.00207, −0.00024], 2025 H2 periodic R² −0.00186 and incremental R² −0.00293, negative R² for every policy in every fold, and an oldest-minus-youngest ageing interval that includes zero. Preview bar widths are relative magnitudes only.

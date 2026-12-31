@@ -1,0 +1,35 @@
+.privacy-study { max-width: 1010px; }
+.privacy-study .study-label {
+  color: var(--n-pink);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.privacy-study .case-links a.paper-button {
+  min-height: 44px;
+  padding: 0 15px;
+  align-items: center;
+  background: var(--n-pink);
+  color: var(--n-bg);
+  border-radius: 3px;
+}
+.privacy-study .case-links a.paper-button::before { content: none; }
+.privacy-study a:focus-visible { outline: 2px solid var(--n-pink); outline-offset: 4px; }
+.privacy-study .findings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.privacy-study .findings-grid article {
+  border: 1px solid var(--n-line-2);
+  border-top: 2px solid var(--n-pink);
+  padding: clamp(14px, 2.5vw, 22px);
+  background: var(--n-panel);
+}
+.privacy-study .findings-grid h3 { margin: 0; font-variant-numeric: tabular-nums; }
+.privacy-study .findings-grid p { margin-bottom: 0; font-size: .94rem; }
+.privacy-study figure { max-width: 49rem; }
+@media (max-width: 760px) {
+  .privacy-study .findings-grid { grid-template-columns: minmax(0, 1fr); }
+}

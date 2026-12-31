@@ -348,6 +348,7 @@ def main() -> None:
     <priority>1.0</priority>
   </url>
 <url><loc>{SITE_URL}projects/restaurant-analytics/index.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>{SITE_URL}projects/differential-privacy/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
 """,
         encoding="utf-8",
