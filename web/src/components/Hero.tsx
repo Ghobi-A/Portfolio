@@ -5,14 +5,12 @@ import {
 } from "../lib/bench";
 import { useHydrated, useReduced } from "../lib/hooks";
 import DecryptedText from "../reactbits/DecryptedText";
-import RotatingText from "../reactbits/RotatingText";
 import Magnet from "../reactbits/Magnet";
 import SpecLine from "./SpecLine";
 
 // Three.js only loads in the browser, after first paint.
 const SlatField = lazy(() => import("./SlatField"));
 
-const THESIS = "systems you can interrogate.";
 const EMAIL = "mailto:ghobikan15@hotmail.co.uk";
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -86,7 +84,7 @@ export default function Hero() {
   return (
     <section ref={surface} className={`hero recruiter-intro${hydrated ? " lab-enhanced" : ""}`} data-lab data-mode={mode} aria-labelledby="identity">
       <div className="hero-meta">
-        {[["Index", "GA—00"], ["Practice", "Applied data science & ML engineering"], ["Based", "London, UK"], ["Evidence", "Reviewed 19 Oct 2026"]].map(([label, value]) => (
+        {[["Index", "GA—00"], ["Role", "Data scientist"], ["Based", "London, UK"], ["Updated", "30 Dec 2026"]].map(([label, value]) => (
           <p key={label}><span>{label}</span>{value}</p>
         ))}
       </div>
@@ -95,16 +93,13 @@ export default function Hero() {
         <div className="hero-thesis">
           <SpecLine a="Signal" b="System" />
           <p className="verbs"><em>Collect</em> <em>Evaluate</em> <em>Ship</em></p>
-          <p className="stage-thesis">From messy signals to{" "}
-            {hydrated && !reduced ? (
-              // React Bits RotatingText: plays through once and stops on the canonical line,
-              // which is also what the prerendered page and reduced motion show.
-              <RotatingText texts={[THESIS, "models you can audit.", "evidence you can inspect.", "products people use.", THESIS]}
-                loop={false} rotationInterval={2100} effect="blur" staggerDuration={0.014} animatePresenceInitial={false}
-                mainClassName="thesis-rotate" />
-            ) : <span className="thesis-rotate">{THESIS}</span>}
-          </p>
-          <p className="stage-description">I use Python and SQL to investigate operational data, evaluate machine-learning models and build usable data products.</p>
+          <p className="stage-thesis">I build models and check whether they beat <em>a simple baseline.</em></p>
+          <p className="stage-description">I’m a data scientist in London, working in Python and SQL.</p>
+          <nav className="text-links intro-projects" aria-label="Featured case studies">
+            <a href="#file-rec">Steam Recommender</a>
+            <a href="#file-dp">Privacy–Utility Audit</a>
+            <a href="#file-td">Touchline Dynamics</a>
+          </nav>
           <div className="actions intro-actions">
             {[["#projects", "Explore selected work"], ["assets/Ghobikan-Aravindan-CV.pdf", "Download CV"], [EMAIL, "Let’s talk"]].map(([href, label]) => (
               <Magnet key={href} padding={40} magnetStrength={4} maxOffset={14} wrapperClassName="magnet">
@@ -186,7 +181,7 @@ export default function Hero() {
               <h2 id="lab-applications-title">Which fan comments deserve a human reviewer first?</h2>
               <div className="lab-choice queue-controls" role="group" aria-label="Review order" hidden={!hydrated}>
                 {(["random", "ranked"] as const).map((item, index) => (
-                  <button key={item} type="button" aria-pressed={order === item} onClick={() => selectOrder(index)} onKeyDown={arrowKeys(2, order === "random" ? 0 : 1, selectOrder)}>{item === "random" ? "Random order" : "Model ranking"}</button>
+                  <button key={item} type="button" aria-pressed={order === item} onClick={() => selectOrder(index)} onKeyDown={arrowKeys(2, order === "random" ? 0 : 1, selectOrder)}>{item === "random" ? "Random order" : "Rule ranking"}</button>
                 ))}
               </div>
               <div className="queue" aria-hidden="true">
@@ -198,10 +193,10 @@ export default function Hero() {
               </div>
               <p className="queue-readout" role="status" aria-live="polite" aria-atomic="true"><strong>{QUEUE_COPY[order][0]}</strong> <span>{QUEUE_COPY[order][1]}</span></p>
               <dl className="panel-metrics">
-                <div><dt>Actionable PR-AUC</dt><dd>0.65 <small>prevalence 0.30</small></dd></div>
-                <div><dt>Lift at top 10%</dt><dd>2.5× <small>interval 2.1–3.3</small></dd></div>
+                <div><dt>Rules · avg precision</dt><dd>0.634 <small>linked groups</small></dd></div>
+                <div><dt>Word+char SVM</dt><dd>0.598 <small>paired CI spans zero</small></dd></div>
               </dl>
-              <p className="panel-note">Expected counts: prevalence × Lift@10%. Out-of-fold development evaluation on 200 labels from one annotator.</p>
+              <p className="panel-note">Expected counts: precision@20 under near-duplicate-linked evaluation (rules 0.75, SVM 0.72). The labelled sample was stratified on rule predictions, which favours rules. 200 labels, one annotator.</p>
               <a className="panel-link" href="#file-kh4">NLP evaluation <span aria-hidden="true">→</span></a>
             </motion.div>
           </section>

@@ -1,5 +1,5 @@
 /** Measured values shown on the bench. Sources: dp-insurance README (five-seed
- *  DP-SGD benchmark), kh4-demand-intel group-CV report, restaurant platform. */
+ *  DP-SGD benchmark), kh4-demand-intel linked-group evaluation, restaurant platform. */
 export type Mode = "research" | "applications" | "systems";
 
 export const MODES: { id: Mode; label: string }[] = [
@@ -19,15 +19,16 @@ export const REFERENCE_AUC = 0.953;
 export const strip = (value: number) => 10 + ((value - 0.9) / 0.07) * 300;
 export const three = (value: number) => value.toFixed(3).replace(/^0/, "");
 
-/** First 20 of a 200-comment queue. Expected counts: prevalence 0.30 × 20 = 6
- *  in random order; × Lift@10% 2.5 = 15 under the model's ranking. */
+/** First 20 of a 200-comment queue. Expected counts: prevalence ≈0.30 × 20 = 6
+ *  in random order; rule precision@20 0.75 × 20 = 15 under near-duplicate-linked
+ *  evaluation (kh4-demand-intel reports/ml/leakage_sensitivity/report.md). */
 export const QUEUE_HITS = {
   random: [1, 4, 8, 11, 15, 18],
   ranked: [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 15, 17, 19],
 } as const;
 export const QUEUE_COPY = {
   random: ["≈6 of 20", "actionable when the first 10% of a 200-comment queue is read in random order."],
-  ranked: ["≈15 of 20", "actionable in the first 10% of a 200-comment queue, ranked by the model."],
+  ranked: ["≈15 of 20", "actionable in the first 20 when ranked by simple rules. The SVM found ≈14 once near-duplicates were grouped."],
 } as const;
 
 export const STEPS = [

@@ -1,8 +1,23 @@
 # Project evidence ledger
 
+## Recommender added and lead projects reordered — 22 December 2026
+
+- **Steam recommender** (new, GA-RC-11). The quarterly changes were recomputed from `reports/recsys/study/rolling_test_results.csv` in `Demand-Intelligence`. The page compares the blend with a fixed 50/50 blend and with recent popularity. It leaves out the repository's +27% to +55% range, because the baseline behind it changes between quarters.
+- **Privacy audit.** The headline figures (0.933, 0.944, 0.945) and the membership-attack summary were regenerated from committed outputs with `make_figures.py`.
+- **Restaurant.** The mean (527.6 minutes), median (5.1 minutes) and 98% share come from `observed-aggregates.json` in this repository.
+- **Image ML.** The 2.28× figure compares parallel Spark with one Python process, so the labels now say that. A process-pool comparison has been built but not measured.
+- **Touchline.** The section said results were published and also withheld. It now matches the project's decision log: aggregates are published, raw data stay private, and there is no written permission from FotMob. All 76 tests passed on 22 December.
+- **CV.** The published PDF was not changed.
+
 ## Differential privacy working paper — 4 December 2026
 
 The dedicated case study uses the insurance evidence at [dp-insurance dd3817aa](https://github.com/Ghobi-A/dp-insurance/tree/dd3817aa30d190fd11cdd6aab8905213fb2761eb). The case study links to the independent working paper and distinguishes the five-seed predictions from the target-level membership results. Its four figures use aggregate data. The paper PDF and figure files match the research repository release files byte for byte. The older ACS census configuration-selection work is a separate study.
+
+## Adaptive Signal check — 4 December 2026
+
+The Adaptive Signal section and featured preview were checked against `Ghobi-A/adaptive-signal` main at `76411f5` (`docs/hf_development_results.md`, `docs/hf_model_ageing_results.md`). They match the source: 48 tickers, 311 sessions, 979,798 scored rows (primary panel), incremental trailing periodic in all three folds, 2025 H2 ΔR² −0.00107 [−0.00207, −0.00024], 2025 H2 periodic R² −0.00186 and incremental R² −0.00293, negative R² for every policy in every fold, and an oldest-minus-youngest ageing interval that includes zero. Preview bar widths are relative magnitudes only.
+
+The section became GA-AS-12 on 30 December, because the recommender had taken 11. The figures were checked again that day and `adaptive-signal` main was still at `76411f5`.
 
 ## Touchline Dynamics check — 2 December 2026
 
@@ -147,3 +162,12 @@ The added training comparison uses a zero-based shared bar scale: 8.68 s JPEG an
 ## Links
 
 Corrected the old Crestbound dashboard URL to `https://crestbound-balance-lab.streamlit.app/`, as documented by the repository. Creative Audio Lab now links to the existing Midi repository instead of claiming a repository is forthcoming. CV asset is unchanged and uses relative `/Portfolio/`-safe paths. External HTTP checks are separate from application acceptance tests; sleeping Streamlit apps or provider access restrictions must be reported as unverified, not treated as proof that an application is broken.
+
+## 7 December 2026 refresh: KH4
+
+KH4 now points to `Ghobi-A/kh4-demand-intel` (the `Demand-Intelligence` name was retired). Values re-read from that repository's `main`:
+
+- Headline changed from a preliminary SVM ranking result to evaluation instability: average precision 0.653 (SVM) / 0.616 (rules) on original groups; 0.598 / 0.634 on near-duplicate-linked groups; paired SVM-minus-rules 95% interval −0.157 to +0.088 (`reports/ml/leakage_sensitivity/`).
+- Review-queue counts use linked-group precision@20: rules 0.75, word+char SVM 0.72. The labelled sample was stratified on rule predictions.
+- Event study (`docs/EVENT_STUDY_MEMO.md`): first-7-day actionable rate 7.2–7.7% (June, two videos) vs 2.9–4.6% (D23, three videos); mean VADER 0.114–0.142 vs 0.178–0.247; Google Trends 28-day excess 214 vs 209, peaks 100 vs 62. Rule-derived labels with unvalidated precision.
+- Corpus: 22,159 deduplicated comments. Forecasting gate reported as blocked. Hosted dashboard confirmed publicly accessible on 7 December 2026 and linked from the site.
