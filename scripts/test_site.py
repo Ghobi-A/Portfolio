@@ -81,7 +81,7 @@ class PortfolioTests(unittest.TestCase):
                 if value and not parsed.scheme and not value.startswith('#'):
                     self.assertTrue((folder / unquote(parsed.path)).is_file(), value)
         for name in ('orders.csv', 'menu_items.csv', 'notifications.csv', 'item_pairs.csv'):
-            text = (folder / 'dashboard' / name).read_text()
+            text = (folder / 'dashboard' / name).read_text(encoding='utf-8')
             self.assertIn('DEMO-', text)
             for denied in ('customer_phone', 'customer_address', 'stripe_payment_id', 'delivered_endpoint_digests'):
                 self.assertNotIn(denied, text)
@@ -90,14 +90,14 @@ class PortfolioTests(unittest.TestCase):
 
     def test_observed_aggregate_reconciliation_and_project_order(self):
         folder = OUT / 'projects/restaurant-analytics/dashboard'
-        data = json.loads((folder / 'observed-aggregates.json').read_text())
+        data = json.loads((folder / 'observed-aggregates.json').read_text(encoding='utf-8'))
         self.assertEqual(data['executive']['total_orders'], 53)
         self.assertEqual(sum(x['orders'] for x in data['payments']), 53)
         self.assertEqual(sum(x['orders'] for x in data['fulfilment']), 53)
         self.assertEqual(sum(x['orders'] for x in data['monthly']), 53)
         self.assertAlmostEqual(sum(x['gross_value'] for x in data['payments']), 1031.74)
         self.assertEqual(sum(x['units'] for x in data['products']), 121)
-        bundled = (folder / 'observed-data.js').read_text()
+        bundled = (folder / 'observed-data.js').read_text(encoding='utf-8')
         self.assertEqual(json.loads(bundled.split(' = ', 1)[1].rstrip(';\n')), data)
         for denied in ('customer_name', 'customer_phone', 'customer_address', 'order_id', 'stripe_payment_id'):
             self.assertNotIn(denied, json.dumps(data))
@@ -154,7 +154,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_pbix_provenance_not_promoted(self):
         self.assertNotIn('A real-data PBIX', self.html)
-        case = (OUT / 'projects/restaurant-analytics/index.html').read_text()
+        case = (OUT / 'projects/restaurant-analytics/index.html').read_text(encoding='utf-8')
         self.assertNotIn('real-data, de-identified PBIX', case)
         self.assertIn('embedded data provenance is not independently verified', case)
 
@@ -239,9 +239,9 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn(SITE_URL + 'assets/social-preview.png', self.html)
         for file in ('assets/favicon.svg', 'assets/apple-touch-icon.png', '.nojekyll', '404.html'):
             self.assertTrue((OUT / file).is_file())
-        self.assertIn(SITE_URL, (OUT / 'sitemap.xml').read_text())
-        self.assertIn(SITE_URL + 'sitemap.xml', (OUT / 'robots.txt').read_text())
-        self.assertIn('url=/Portfolio/', (OUT / '404.html').read_text())
+        self.assertIn(SITE_URL, (OUT / 'sitemap.xml').read_text(encoding='utf-8'))
+        self.assertIn(SITE_URL + 'sitemap.xml', (OUT / 'robots.txt').read_text(encoding='utf-8'))
+        self.assertIn('url=/Portfolio/', (OUT / '404.html').read_text(encoding='utf-8'))
 
     def test_external_link_security(self):
         for attrs in self.page.elements('a'):
